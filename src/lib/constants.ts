@@ -202,18 +202,6 @@ export const projects = [
     video:"/projects/video/crm.mp4"
   },
   {
-    title: "Project Manager",
-    description: "Project Management app with clean UI dashboards.",
-    tech: ["Next.js","TypeScript","PostgreSQL","Drizzle","React","Tailwind CSS"],
-    category: "fullstack",
-    status: "In Development",
-    year: "2025",
-    link: "https://projects.shrid.site",
-    code: "https://github.com/shridmishra/project-management",
-    imageSrc: "/projects/projects.webp",
-    video:"/projects/video/projects.mp4"
-  },
-  {
     title: "Practice JS",
     description: "Leetcode like questions but for FullStack Development.",
     tech: ["Next.js", "TypeScript", "MongoDB", "React", "Tailwind CSS"],
@@ -249,6 +237,18 @@ export const projects = [
     imageSrc: "/projects/animeflix.webp",
     video: "/projects/video/animeflix.mp4",
 
+  },
+  {
+    title: "Project Manager",
+    description: "Project Management app with clean UI dashboards.",
+    tech: ["Next.js","TypeScript","PostgreSQL","Drizzle","React","Tailwind CSS"],
+    category: "fullstack",
+    status: "In Development",
+    year: "2025",
+    link: "https://projects.shrid.site",
+    code: "https://github.com/shridmishra/project-management",
+    imageSrc: "/projects/projects.webp",
+    video:"/projects/video/projects.mp4"
   },
   {
     title: "Grocery Store",

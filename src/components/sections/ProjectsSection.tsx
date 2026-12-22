@@ -19,7 +19,7 @@ export const ProjectsSection = () => {
   const [selectedProject, setSelectedProject] = useState<typeof projects[0] | null>(null);
   const [preloadVideo, setPreloadVideo] = useState<string | null>(null);
 
-  const displayedProjects = projects.slice(0, 6);
+  const displayedProjects = projects.slice(0, 8);
 
   return (
     <section>
