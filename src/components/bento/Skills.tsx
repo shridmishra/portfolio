@@ -11,7 +11,7 @@ import {
   SiMongodb,
   SiFigma,
   SiTailwindcss,
-  SiFramer,
+  SiNodedotjs,
 } from "react-icons/si";
 
 import { cn } from "@/src/lib/utils";
@@ -19,7 +19,7 @@ import { TechBadge } from "@/src/components/ui/tech-badge";
 import { GsapFilledIcon } from "@/src/lib/constants";
 
 const row1 = [
-  { icon: SiFramer, name: "Framer Motion", color: "text-foreground" },
+  { icon: SiPostgresql, name: "PostgreSQL", color: "#4169E1" },
   { icon: GsapFilledIcon, name: "GSAP", color: "#88CE02" },
   { icon: SiExpress, name: "Express", color: "text-foreground" },
   { icon: SiNextdotjs, name: "Next.js", color: "text-foreground" },
@@ -28,15 +28,15 @@ const row1 = [
 const row2 = [
   { icon: SiTypescript, name: "TypeScript", color: "#3178C6" },
   { icon: SiMongodb, name: "MongoDB", color: "#47A248" },
-  { icon: SiTailwindcss, name: "Tailwind", color: "#06B6D4" },
   { icon: SiFigma, name: "Figma", color: "#F24E1E" },
+  { icon: SiNodedotjs, name: "Node.js", color: "#339933" },
 ];
 
 const row3 = [
   { icon: SiJavascript, name: "JavaScript", color: "#F7DF1E" },
   { icon: SiReact, name: "React", color: "#61DAFB" },
   { icon: SiPrisma, name: "Prisma", color: "text-foreground" },
-  { icon: SiPostgresql, name: "PostgreSQL", color: "#4169E1" },
+  { icon: SiTailwindcss, name: "Tailwind", color: "#06B6D4" },
 ];
 
 export const SkillsCarousel = () => {

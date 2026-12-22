@@ -1,4 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
+@import "tailwindcss";
+
+@plugin "@tailwindcss/typography";
+
+/* at the top of your global styles file */
+@source "./components/**/*.{js,jsx,ts,tsx}";
 
 /* Local Satoshi font */
 @font-face {
@@ -7,7 +12,6 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -16,7 +20,6 @@
   font-weight: 500;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -25,20 +28,12 @@
   font-weight: 700;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-@import "tailwindcss";
-
-@plugin "@tailwindcss/typography";
-
-/* at the top of your global styles file */
-@source "./components/**/*.{js,jsx,ts,tsx}";
-
-@theme {
+@theme inline {
   --font-sans: "Satoshi", system-ui, -apple-system, sans-serif;
   --font-display: "Satoshi", system-ui, -apple-system, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-serif: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
 
   /* Typography size & line-height tokens */
   --text-xs: 0.75rem;
@@ -70,6 +65,7 @@
 
   html,
   body {
+    --font-sans: "Satoshi", system-ui, -apple-system, sans-serif;
     font-family: var(--font-sans);
     @apply font-sans bg-background text-foreground antialiased overflow-x-hidden leading-normal;
     -webkit-font-smoothing: antialiased;
@@ -202,6 +198,24 @@
   --ticket-stamp-alt: #60a5fa;
   --ticket-perforation: #44403c;
   --ticket-stub: #141210;
+
+  /* Wooden Matrix Clock Design Tokens */
+  --clock-walnut: #4a2e1b;
+  --clock-walnut-dark: #2c1a0e;
+  --clock-walnut-light: #6a4328;
+  --clock-oak: #b88648;
+  --clock-oak-dark: #7a5223;
+  --clock-oak-light: #d4a56a;
+  --clock-mahogany: #561d15;
+  --clock-mahogany-dark: #320f0a;
+  --clock-mahogany-light: #7a2d22;
+  --clock-ash: #262729;
+  --clock-ash-dark: #141517;
+  --clock-ash-light: #3e4045;
+  --clock-amber: #f59e0b;
+  --clock-amber-glow: #fbbf24;
+  --clock-bezel: #1a1512;
+  --clock-display-bg: #09090b;
 }
 
 * {
@@ -345,6 +359,23 @@ html {
   --color-mango-brown-hover: #3d2b20;
   --color-mango-gold: #D98808;
 
+  /* Wooden Matrix Clock Theme Colors */
+  --color-clock-walnut: var(--clock-walnut);
+  --color-clock-walnut-dark: var(--clock-walnut-dark);
+  --color-clock-walnut-light: var(--clock-walnut-light);
+  --color-clock-oak: var(--clock-oak);
+  --color-clock-oak-dark: var(--clock-oak-dark);
+  --color-clock-oak-light: var(--clock-oak-light);
+  --color-clock-mahogany: var(--clock-mahogany);
+  --color-clock-mahogany-dark: var(--clock-mahogany-dark);
+  --color-clock-mahogany-light: var(--clock-mahogany-light);
+  --color-clock-ash: var(--clock-ash);
+  --color-clock-ash-dark: var(--clock-ash-dark);
+  --color-clock-ash-light: var(--clock-ash-light);
+  --color-clock-amber: var(--clock-amber);
+  --color-clock-amber-glow: var(--clock-amber-glow);
+  --color-clock-bezel: var(--clock-bezel);
+  --color-clock-display-bg: var(--clock-display-bg);
 }
 
 @utility btn-framer-gradient {

@@ -30,25 +30,25 @@ export const ExperienceSection = () => {
 
 const EXPERIENCES: ExperienceItemType[] = [
   {
-    id: "stealth-startup",
-    companyName: "Stealth Startup",
+    id: "kvpv-tech",
+    companyName: "KVPV Tech",
     companyLogo: "",
     companyWebsite: "",
     positions: [
       {
-        id: "stealth-1",
+        id: "kvpv-tech-1",
         title: "Full-Stack Developer",
         employmentPeriod: {
           start: "01.2026",
+          end: "11.2026",
         },
-        employmentType: "Full-time",
-        description: `- Engineered key product features and scalable APIs for a stealth-stage venture.
+        employmentType: "Internship",
+        description: `- Engineered key product features and scalable APIs at KVPV Tech.
 - Designed user interfaces and responsive web layouts to drive early traction and product launch.`,
         skills: ["Next.js", "TypeScript", "React", "Tailwind CSS", "PostgreSQL"],
         isExpanded: false,
       }
     ],
-    isCurrentEmployer: true,
   },
   {
     id: "beiyo",
@@ -89,7 +89,7 @@ const EXPERIENCES: ExperienceItemType[] = [
         employmentType: "Freelance / Contract",
         description: `- Delivering high-quality custom web applications, responsive e-commerce stores, and web dashboards for global clients.
 - Collaborating closely with clients from design mockups in Figma to final deployments on Vercel.`,
-        skills: ["Next.js", "TypeScript", "React", "Tailwind CSS", "Framer Motion", "MongoDB"],
+        skills: ["Next.js", "TypeScript", "React", "Tailwind CSS", "Node.js", "MongoDB"],
         isExpanded: false,
       }
     ],

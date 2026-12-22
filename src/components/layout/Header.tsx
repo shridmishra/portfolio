@@ -23,14 +23,11 @@ export function Header() {
   });
 
   useEffect(() => {
-    const updateViewport = () => {
-      if (typeof window === "undefined") return;
-      setIsDesktop(window.innerWidth >= 768);
-    };
-
-    updateViewport();
-    window.addEventListener("resize", updateViewport);
-    return () => window.removeEventListener("resize", updateViewport);
+    const mq = window.matchMedia("(min-width: 768px)");
+    const update = (e: MediaQueryList | MediaQueryListEvent) => setIsDesktop(e.matches);
+    update(mq);
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
   }, []);
 
   return (

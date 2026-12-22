@@ -2,14 +2,19 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/src/components/ui/button";
 import { ProjectCard } from "@/src/components/ui/project-card";
-import { ProjectModal } from "@/src/components/ui/project-modal";
 import { projects } from "@/src/lib/constants";
 import Title from "@/src/components/ui/title";
 import { SeparatorLine } from "@/src/components/ui/separator-line";
 import { Separator } from "@/src/components/ui/separator";
+
+const ProjectModal = dynamic(
+  () => import("@/src/components/ui/project-modal").then((m) => m.ProjectModal),
+  { ssr: false }
+);
 // import { Skeleton } from "@/src/components/ui/skeleton";
 
 const ProjectsPageSkeleton = () => (
@@ -102,7 +107,7 @@ const ProjectsPage = () => {
       {preloadVideo && (
         <video
           src={preloadVideo}
-          preload="auto"
+          preload="metadata"
           className="hidden"
           muted
           playsInline

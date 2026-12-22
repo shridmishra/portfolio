@@ -6,6 +6,7 @@ import {
   stampCollectionCode,
   fabricButtonSwitchCode,
   itineraryCarouselCode,
+  woodenMatrixClockCode,
 } from "./code-strings";
 
 export interface PropDefinition {
@@ -40,6 +41,33 @@ export interface ComponentItem {
 }
 
 export const COMPONENTS_REGISTRY: ComponentItem[] = [
+  {
+    id: "wooden-matrix-clock",
+    name: "Wooden matrix clock",
+    category: "INTERACTIVE",
+    tag: "3D HARDWARE",
+    title: "A photorealistic 3D wooden smart clock with a 64x32 LED dot matrix display, authentic weather forecast matching reference hardware, real-time live clock, and interactive orbit controls.",
+    description: "A photorealistic 3D wooden smart clock with a 64x32 LED dot matrix display, authentic weather forecast matching reference hardware, real-time live clock, and interactive orbit controls.",
+    dependencies: ["three", "motion", "lucide-react"],
+    interactionType: "Drag in 3D to orbit and inspect the wooden chassis, scroll to zoom, click the machined brass knob to cycle display modes, and customize wood finish and LED colors.",
+    props: [
+      { prop: "mode?", type: "'weather' | 'clock' | 'matrix' | 'marquee'", description: "Display screen mode (default: 'weather')." },
+      { prop: "finish?", type: "'walnut' | 'oak' | 'mahogany' | 'ash'", description: "Procedural wood chassis finish (default: 'walnut')." },
+      { prop: "theme?", type: "'amber' | 'cyan' | 'green' | 'white' | 'orange'", description: "LED dot matrix color palette (default: 'amber')." },
+      { prop: "brightness?", type: "number", description: "LED brightness scale (default: 1.0)." },
+      { prop: "soundEnabled?", type: "boolean", description: "Synthesized tactile audio clicks (default: true)." },
+      { prop: "is24Hour?", type: "boolean", description: "24-hour vs 12-hour clock format (default: false)." },
+      { prop: "marqueeText?", type: "string", description: "Custom text message for marquee mode." },
+      { prop: "className?", type: "string", description: "Optional container class name." },
+    ],
+    installCommand: "npx shadcn@latest add https://shrid.site/r/wooden-matrix-clock.json",
+    howToUse: `import { WoodenMatrixClock } from "@/components/ui/wooden-matrix-clock";
+
+export function Demo() {
+  return <WoodenMatrixClock mode="weather" finish="walnut" theme="amber" />;
+}`,
+    sourceCode: woodenMatrixClockCode,
+  },
   {
     id: "mango-cards",
     name: "Mango cards",

@@ -22,8 +22,8 @@ const createTextTexture = (
   color: string
 ): THREE.Texture => {
   const canvas = document.createElement("canvas");
-  canvas.width = 2048;
-  canvas.height = 2048;
+  canvas.width = 1024;
+  canvas.height = 1024;
 
   const ctx = canvas.getContext("2d");
 
@@ -32,7 +32,7 @@ const createTextTexture = (
   }
 
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.font = `bold ${size}px ${font}, sans-serif`;
+  ctx.font = `bold ${size * 0.5}px ${font}, sans-serif`;
   ctx.fillStyle = color;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
@@ -141,15 +141,15 @@ const DisplacementText = ({
       camera.position.set(0, -10, 5);
       camera.lookAt(0, 0, 0);
 
-      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
       renderer.setClearColor(0x000000, 0);
-      renderer.setPixelRatio(window.devicePixelRatio);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.setSize(width, height, false);
       renderer.domElement.style.width = "100%";
       renderer.domElement.style.height = "100%";
       container.appendChild(renderer.domElement);
 
-      const geometry = new THREE.PlaneGeometry(15, 15, 100, 100);
+      const geometry = new THREE.PlaneGeometry(15, 15, 60, 60);
       const getActiveColor = () => {
         if (color) {
           return color;
@@ -192,7 +192,44 @@ const DisplacementText = ({
       const raycaster = new THREE.Raycaster();
       const pointer = new THREE.Vector2();
 
+      let isVisible = false;
+      let animationId = 0;
+
+      const drawOnce = () => {
+        renderer.render(scene, camera);
+      };
+
+      const startLoop = () => {
+        if (animationId) return;
+        const tick = () => {
+          animationId = window.requestAnimationFrame(tick);
+          renderer.render(scene, camera);
+        };
+        tick();
+      };
+
+      const stopLoop = () => {
+        if (!animationId) return;
+        window.cancelAnimationFrame(animationId);
+        animationId = 0;
+      };
+
+      const intersectionObserver = new IntersectionObserver(
+        ([entry]) => {
+          isVisible = Boolean(entry?.isIntersecting);
+          if (isVisible) {
+            drawOnce();
+            startLoop();
+          } else {
+            stopLoop();
+          }
+        },
+        { rootMargin: "150px" }
+      );
+      intersectionObserver.observe(container);
+
       const onPointerMove = (event: PointerEvent) => {
+        if (!isVisible) return;
         const bounds = container.getBoundingClientRect();
         pointer.x = ((event.clientX - bounds.left) / bounds.width) * 2 - 1;
         pointer.y = -((event.clientY - bounds.top) / bounds.height) * 2 + 1;
@@ -208,7 +245,7 @@ const DisplacementText = ({
         );
       };
 
-      container.addEventListener("pointermove", onPointerMove);
+      container.addEventListener("pointermove", onPointerMove, { passive: true });
 
       const handleResize = () => {
         const nextRect = container.getBoundingClientRect();
@@ -222,17 +259,10 @@ const DisplacementText = ({
         camera.bottom = -cameraDistance;
         camera.updateProjectionMatrix();
         renderer.setSize(nextRect.width, nextRect.height, false);
+        if (isVisible) drawOnce();
       };
 
-      window.addEventListener("resize", handleResize);
-
-      let animationId = 0;
-      const renderScene = () => {
-        animationId = window.requestAnimationFrame(renderScene);
-        renderer.render(scene, camera);
-      };
-
-      renderScene();
+      window.addEventListener("resize", handleResize, { passive: true });
 
       const replaceTexture = (nextColor: string) => {
         const nextTexture = createTextTexture(text, fontSize, font, nextColor);
@@ -241,6 +271,7 @@ const DisplacementText = ({
         textTexture.dispose();
         textTexture = nextTexture;
         currentColor = nextColor;
+        if (isVisible) drawOnce();
       };
 
       let observer: MutationObserver | undefined;
@@ -276,9 +307,10 @@ const DisplacementText = ({
       }
 
       cleanup = () => {
+        intersectionObserver.disconnect();
         window.removeEventListener("resize", handleResize);
         container.removeEventListener("pointermove", onPointerMove);
-        window.cancelAnimationFrame(animationId);
+        stopLoop();
         observer?.disconnect();
         mediaQueryCleanup?.();
 

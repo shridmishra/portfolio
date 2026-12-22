@@ -14,12 +14,14 @@ import {
   SiSocketdotio,
   SiExpress,
   SiStripe,
-  SiFramer,
   SiJavascript,
   SiDrizzle,
   SiFigma,
   SiVite,
   SiGreensock,
+  SiSwift,
+  SiApple,
+  SiMacos,
 } from "react-icons/si";
 import { DiRedis } from "react-icons/di";
 import {
@@ -77,8 +79,6 @@ export const TECH_ICONS: Record<string, { icon: IconType; color: string }> = {
   
   // Styling
   "Tailwind CSS": { icon: SiTailwindcss, color: "#06B6D4" },
-  "Framer": { icon: SiFramer, color: "#0055FF" },
-  "Framer Motion": { icon: SiFramer, color: "#0055FF" },
   "GSAP": { icon: GsapFilledIcon, color: "#88CE02" },
   "NeoBrutalism": { icon: TbPalette, color: "#FF6B6B" },
   "Figma": { icon: SiFigma, color: "#F24E1E" },
@@ -126,6 +126,12 @@ export const TECH_ICONS: Record<string, { icon: IconType; color: string }> = {
   // Editor & Content
   "TipTap": { icon: TbFileTypography, color: "#68D391" },
   "MDX": { icon: TbFileTypography, color: "#FCB32C" },
+
+  // Apple / macOS
+  "Swift": { icon: SiSwift, color: "#F05138" },
+  "SwiftUI": { icon: SiSwift, color: "#007AFF" },
+  "AppKit": { icon: SiApple, color: "text-foreground" },
+  "macOS": { icon: SiMacos, color: "text-foreground" },
 };
 
 export const words = [
@@ -135,19 +141,55 @@ export const words = [
 ];
 
 export const projects = [
-   {
-    title: "Paths AI",
-    description: "Structured learning journeys created by AI.",
-    tech: ["AI","TRPC","Redis","Next.js","React","TypeScript","PostgreSQL"],
+  {
+    title: "pyqs.site",
+    description: "Local-first PYQ intelligence & AI subject builder with repeat clustering.",
+    tech: ["Next.js", "TypeScript", "React", "Tailwind CSS", "AI"],
     category: "fullstack",
-    status: "In Development",
-    year: "2025",
-    link: "https://paths.shrid.site",
-    code: "https://github.com/shridmishra/paths",
-    imageSrc: "/projects/path.webp",
-    video:"/projects/video/paths.mp4"
+    status: "Live",
+    year: "2026",
+    link: "https://www.pyqs.site/",
+    code: "https://github.com/shridmishra/pyqs-site",
+    imageSrc: "/projects/pyqs.webp",
+    video: "/projects/video/pyqs.mp4",
   },
-   {
+  {
+    title: "MacIsland",
+    description: "Native macOS Dynamic Island with live media controls, synced lyrics, focus timer, and system HUD.",
+    tech: ["Swift", "SwiftUI", "AppKit", "macOS"],
+    category: "landing",
+    status: "Live",
+    year: "2026",
+    link: "https://mac.shrid.site/",
+    code: "https://github.com/shridmishra/macIsland",
+    imageSrc: "/projects/macisland.webp",
+    video: "/projects/video/macisland.mp4",
+  },
+  {
+    title: "GTA VI",
+    description: "Immersive Grand Theft Auto VI landing page experience.",
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "GSAP"],
+    category: "landing",
+    status: "Live",
+    year: "2025",
+    link: "https://gta.shrid.site",
+    code: "https://github.com/shridmishra/gta",
+    imageSrc: "/projects/gta.webp",
+    video: "/projects/video/gta.mp4",
+  },
+  {
+    title: "Marketique",
+    description: "Social media agency platform for growing brands & creators.",
+    tech: ["Next.js", "Tailwind CSS", "TypeScript"],
+    category: "landing",
+    status: "Live",
+    year: "2025",
+    link: "https://marketique.shrid.site",
+    code: "https://github.com/shridmishra/marketique",
+    imageSrc: "/projects/marketique.webp",
+    video: "/projects/video/marketique.mp4",
+  },
+  {
     title: "CRM",
     description: "Customer Relationship Management app.",
     tech: ["Next.js","TypeScript","React","Drizzle","PostgreSQL","BetterAuth",],
@@ -170,10 +212,11 @@ export const projects = [
     code: "https://github.com/shridmishra/project-management",
     imageSrc: "/projects/projects.webp",
     video:"/projects/video/projects.mp4"
-  },{
+  },
+  {
     title: "Practice JS",
     description: "Leetcode like questions but for FullStack Development.",
-    tech: ["Next.js", "TypeScript", "MongoDB","React","Tailwind CSS","Framer Motion"],
+    tech: ["Next.js", "TypeScript", "MongoDB", "React", "Tailwind CSS"],
     category: "fullstack",
     status: "Live",
     year: "2025",
@@ -181,6 +224,18 @@ export const projects = [
     code: "https://github.com/shridmishra/practicejs",
     imageSrc: "/projects/js.webp",
     video: "/projects/video/practicejs.mp4",
+  },
+  {
+    title: "Paths AI",
+    description: "Structured learning journeys created by AI.",
+    tech: ["AI","TRPC","Redis","Next.js","React","TypeScript","PostgreSQL"],
+    category: "fullstack",
+    status: "In Development",
+    year: "2025",
+    link: "https://paths.shrid.site",
+    code: "https://github.com/shridmishra/paths",
+    imageSrc: "/projects/path.webp",
+    video:"/projects/video/paths.mp4"
   },
   {
     title: "AnimeFlix",
@@ -253,21 +308,9 @@ export const projects = [
     imageSrc: "/projects/notes.webp",
   },
   {
-    title: "GTA VI",
-    description: "Immersive Grand Theft Auto VI landing page experience.",
-    tech: ["Next.js", "TypeScript", "Tailwind CSS", "GSAP"],
-    category: "landing",
-    status: "Live",
-    year: "2025",
-    link: "https://gta.shrid.site",
-    code: "https://github.com/shridmishra/gta",
-    imageSrc: "/projects/gta.webp",
-    video: "/projects/video/gta.mp4",
-  },
-  {
     title: "Qrux Studio",
     description: "Digital design and branding agency landing page.",
-    tech: ["Next.js", "Tailwind CSS", "Framer Motion"],
+    tech: ["Next.js", "Tailwind CSS"],
     category: "landing",
     status: "Live",
     year: "2025",
@@ -277,21 +320,9 @@ export const projects = [
     video: "/projects/video/qrux.mp4",
   },
   {
-    title: "Marketique",
-    description: "Social media agency platform for growing brands & creators.",
-    tech: ["Next.js", "Tailwind CSS", "TypeScript"],
-    category: "landing",
-    status: "Live",
-    year: "2025",
-    link: "https://marketique.shrid.site",
-    code: "https://github.com/shridmishra/marketique",
-    imageSrc: "/projects/marketique.webp",
-    video: "/projects/video/marketique.mp4",
-  },
-  {
     title: "Rivvl",
     description: "Developer portfolio platform with clean aesthetics.",
-    tech: ["Next.js", "Framer Motion", "TypeScript"],
+    tech: ["Next.js", "TypeScript"],
     category: "landing",
     status: "Live",
     year: "2025",
@@ -303,7 +334,7 @@ export const projects = [
   {
     title: "Landing Page",
     description: "SEO-optimized marketing landing template.",
-    tech: ["Next.js", "TypeScript", "Framer"],
+    tech: ["Next.js", "TypeScript"],
     category: "landing",
     status: "Live",
     year: "2025",

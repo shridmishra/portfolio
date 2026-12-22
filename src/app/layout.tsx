@@ -1,7 +1,16 @@
 import type { Metadata, Viewport } from "next";
+import { Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import ThemeProvider from "../context/provider";
 import { ConditionalHeader } from "@/src/components/layout";
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
+  display: "swap",
+});
 
 const info = {
   name: "Shrid Mishra",
@@ -9,7 +18,7 @@ const info = {
   description:
     "Design Engineer & Full-Stack Developer specializing in crafting captivating digital experiences, sleek user interfaces, and modern web applications.",
   url: "https://shrid.site",
-  image: "https://shrid.site/assets/preview.png", 
+  image: "https://shrid.site/og.png", 
 };
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || info.url;
@@ -86,9 +95,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: info.image,
-        width: 1200,
-        height: 630,
-        alt: `${info.name} Portfolio Preview`,
+        width: 1672,
+        height: 941,
+        alt: `${info.name} - Design Engineer`,
       },
     ],
   },
@@ -135,7 +144,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={instrumentSerif.variable}>
       <head>
         <script
           type="application/ld+json"

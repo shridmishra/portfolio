@@ -4,7 +4,7 @@ import Link from "next/link";
 import { FlipWords } from "@/src/components/ui/flip-words";
 import { words } from "@/src/lib/constants";
 import { Button } from "@/src/components/ui/button";
-import { Mail, Calendar, ArrowRight } from "lucide-react";
+import { Mail } from "lucide-react";
 import { FaPinterest, FaXTwitter, FaGithub, FaPaperclip } from "react-icons/fa6";
 import { SeparatorLine } from "@/src/components/ui/separator-line";
 import {
@@ -12,7 +12,6 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/src/components/ui/tooltip";
-import { HoverBorderGradient } from "@/src/components/ui/hover-border-gradient";
 import { motion } from "motion/react";
 
 export const Hero = () => {
@@ -28,6 +27,7 @@ export const Hero = () => {
             src="/assets/banner.jpeg"
             alt="Banner"
             fill
+            sizes="(max-width: 768px) 100vw, 768px"
             className="object-cover transition-all duration-500"
             priority
           />
@@ -69,7 +69,7 @@ export const Hero = () => {
           >
             {/* Name and Title */}
             <div>
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-medium mb-0.5 leading-none flex items-center gap-2" style={{ fontFamily: '"Instrument Serif", serif' }}>
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-normal font-serif mb-0.5 leading-none flex items-center gap-2">
                 Shrid Mishra
               </h1>
               <div className="flex items-center justify-between gap-4">

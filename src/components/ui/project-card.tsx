@@ -30,14 +30,22 @@ export const ProjectCard = ({
 }: ProjectCardProps) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isHovered, setIsHovered] = useState(false);
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
 
   // Apply left alignment specifically for Practice JS and Paths
   const imageObjectPosition = (title === "Practice JS" || title === "Paths") ? "object-left" : "";
 
   const handleMouseEnter = () => {
     setIsHovered(true);
+    setShouldLoadVideo(true);
     if (videoRef.current) {
-      videoRef.current.playbackRate = (title === "Practice JS" && isLandingPage) || title === "GTA VI" ? 1 : 5;
+      videoRef.current.playbackRate =
+        title === "pyqs.site" ||
+        title === "MacIsland" ||
+        title === "GTA VI" ||
+        (title === "Practice JS" && isLandingPage)
+          ? 1
+          : 5;
       videoRef.current.currentTime = 0;
       videoRef.current.play().catch(() => {});
     }
@@ -79,11 +87,11 @@ export const ProjectCard = ({
               {video && (
                 <video
                   ref={videoRef}
-                  src={video}
+                  src={shouldLoadVideo ? video : undefined}
                   muted
                   loop
                   playsInline
-                  preload="metadata"
+                  preload="none"
                   className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${isHovered ? "opacity-100" : "opacity-0"}`}
                 />
               )}

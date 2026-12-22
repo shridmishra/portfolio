@@ -22,6 +22,7 @@ import { GuitarStringPreview } from "@/src/components/ui-showcase/GuitarStringPr
 import { StampCollectionPreview } from "@/src/components/ui-showcase/StampCollectionPreview";
 import { FabricButtonSwitchPreview } from "@/src/components/ui-showcase/FabricButtonSwitchPreview";
 import { ItineraryCarouselPreview } from "@/src/components/ui-showcase/ItineraryCarouselPreview";
+import { WoodenMatrixClockPreview } from "@/src/components/ui-showcase/WoodenMatrixClockPreview";
 import { CodeDrawer } from "@/src/components/ui-showcase/CodeDrawer";
 
 const CATEGORIES = ["CARDS", "MEDIA", "INTERACTIVE"] as const;
@@ -87,6 +88,8 @@ function ShowcaseContent() {
         return <FabricButtonSwitchPreview embedded />;
       case "itinerary-carousel":
         return <ItineraryCarouselPreview embedded />;
+      case "wooden-matrix-clock":
+        return <WoodenMatrixClockPreview embedded />;
       default:
         return <MangoCardsPreview />;
     }
@@ -128,7 +131,7 @@ function ShowcaseContent() {
         {isSidebarOpen && (
           <motion.aside
             initial={{ width: 0, opacity: 0, marginRight: 0 }}
-            animate={{ width: 220, opacity: 1, marginRight: 28 }}
+            animate={{ width: 220, opacity: 1, marginRight: 10 }}
             exit={{ width: 0, opacity: 0, marginRight: 0 }}
             transition={{ duration: 0.25, ease: "easeInOut" }}
             className="h-full flex flex-col shrink-0 select-none pt-2 pr-2 pb-2 pl-3 rounded-[20px] overflow-hidden z-20"
@@ -265,11 +268,13 @@ function ShowcaseContent() {
       <main className="flex-1 h-full flex items-center justify-center min-w-0 relative">
         <div
           className={cn(
-            "relative w-full max-w-5xl lg:max-w-6xl xl:max-w-7xl h-full rounded-[32px] md:rounded-[36px] bg-stage-slab flex flex-col items-center justify-center transition-all duration-300 overflow-hidden",
-            activeComponent.id === "color-palette-showcase" ||
-            activeComponent.id === "itinerary-carousel"
-              ? "p-0"
-              : "p-4 sm:p-6 md:p-8"
+            "relative w-full max-w-5xl lg:max-w-6xl xl:max-w-7xl h-full rounded-[32px] md:rounded-[36px] flex flex-col items-center justify-center transition-all duration-300 overflow-hidden",
+            activeComponent.id === "wooden-matrix-clock"
+              ? "bg-card border border-border/50 p-0"
+              : activeComponent.id === "color-palette-showcase" ||
+                activeComponent.id === "itinerary-carousel"
+              ? "bg-stage-slab p-0"
+              : "bg-stage-slab p-4 sm:p-6 md:p-8"
           )}
         >
             {/* Floating Action Island (Anchored inside the Center Stage) */}
@@ -333,7 +338,8 @@ function ShowcaseContent() {
             className={cn(
               "w-full h-full flex-1 flex items-center justify-center relative z-10",
               (activeComponent.id === "color-palette-showcase" ||
-                activeComponent.id === "itinerary-carousel") &&
+                activeComponent.id === "itinerary-carousel" ||
+                activeComponent.id === "wooden-matrix-clock") &&
                 "absolute inset-0"
             )}
           >
@@ -351,7 +357,8 @@ function ShowcaseContent() {
                   animate={{
                     scale:
                       activeComponent.id === "color-palette-showcase" ||
-                      activeComponent.id === "itinerary-carousel"
+                      activeComponent.id === "itinerary-carousel" ||
+                      activeComponent.id === "wooden-matrix-clock"
                         ? 1
                         : (activeComponent.defaultZoom ?? 1),
                   }}

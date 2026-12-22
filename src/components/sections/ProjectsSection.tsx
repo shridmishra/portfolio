@@ -2,78 +2,30 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { motion } from "motion/react";
+import dynamic from "next/dynamic";
 import { Button } from "@/src/components/ui/button";
 import { ProjectCard } from "@/src/components/ui/project-card";
-import { ProjectModal } from "@/src/components/ui/project-modal";
 import { projects } from "@/src/lib/constants";
 import Title from "@/src/components/ui/title";
 import { SeparatorLine } from "@/src/components/ui/separator-line";
 import { ChevronRight } from "lucide-react";
 
-import { cn } from "@/src/lib/utils";
+const ProjectModal = dynamic(
+  () => import("@/src/components/ui/project-modal").then((m) => m.ProjectModal),
+  { ssr: false }
+);
 
 export const ProjectsSection = () => {
-  const [activeTab, setActiveTab] = useState<"fullstack" | "landing">("landing");
   const [selectedProject, setSelectedProject] = useState<typeof projects[0] | null>(null);
   const [preloadVideo, setPreloadVideo] = useState<string | null>(null);
 
-  const filteredProjects = projects
-    .filter((project) => project.category === activeTab)
-    .sort((a, b) => (b.video ? 1 : 0) - (a.video ? 1 : 0));
-  const displayedProjects = filteredProjects.slice(0, 6);
+  const displayedProjects = projects.slice(0, 6);
 
   return (
     <section>
       <div className="max-w-6xl mx-auto">
         {/* Section Header */}
         <Title title="Proof Of Work" />
-
-        {/* Premium Segmented Tab Switcher */}
-        <div className="flex justify-center my-4">
-          <div className="inline-flex p-1 rounded-full bg-muted/60 dark:bg-neutral-900/90 border border-border/60 dark:border-white/10 shadow-[inset_0_1px_3px_rgba(0,0,0,0.08)] dark:shadow-[inset_0_1px_3px_rgba(0,0,0,0.5)] backdrop-blur-md relative">
-            <Button
-              variant="ghost"
-              size="default"
-              onClick={() => setActiveTab("landing")}
-              className={cn(
-                "relative z-10 rounded-full transition-colors duration-200 cursor-pointer select-none",
-                activeTab === "landing"
-                  ? "text-foreground font-medium bg-transparent"
-                  : "text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent"
-              )}
-            >
-              {activeTab === "landing" && (
-                <motion.span
-                  layoutId="active-tab-indicator"
-                  className="absolute inset-0 bg-background dark:bg-neutral-800 rounded-full z-[-1] border border-border/50 dark:border-white/15 shadow-sm dark:shadow-[0_2px_8px_rgba(0,0,0,0.4)]"
-                  transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                />
-              )}
-              Landing Pages
-            </Button>
-            <Button
-              variant="ghost"
-              size="default"
-              onClick={() => setActiveTab("fullstack")}
-              className={cn(
-                "relative z-10 rounded-full transition-colors duration-200 cursor-pointer select-none",
-                activeTab === "fullstack"
-                  ? "text-foreground font-medium bg-transparent"
-                  : "text-muted-foreground hover:text-foreground bg-transparent hover:bg-transparent"
-              )}
-            >
-              {activeTab === "fullstack" && (
-                <motion.span
-                  layoutId="active-tab-indicator"
-                  className="absolute inset-0 bg-background dark:bg-neutral-800 rounded-full z-[-1] border border-border/50 dark:border-white/15 shadow-sm dark:shadow-[0_2px_8px_rgba(0,0,0,0.4)]"
-                  transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                />
-              )}
-              Full Stack Apps
-            </Button>
-          </div>
-        </div>
 
         <SeparatorLine />
 
@@ -101,7 +53,7 @@ export const ProjectsSection = () => {
                 source={project.code}
                 imageSrc={project.imageSrc}
                 video={project.video}
-                isLandingPage={activeTab === "landing"}
+                isLandingPage={project.category === "landing"}
                 onClick={() => setSelectedProject(project)}
               />
             </div>
@@ -112,7 +64,7 @@ export const ProjectsSection = () => {
         {preloadVideo && (
           <video
             src={preloadVideo}
-            preload="auto"
+            preload="metadata"
             className="hidden"
             muted
             playsInline
