@@ -7,6 +7,7 @@ import {
   fabricButtonSwitchCode,
   itineraryCarouselCode,
   woodenMatrixClockCode,
+  liquidDrainButtonCode,
 } from "./code-strings";
 
 export interface PropDefinition {
@@ -38,11 +39,13 @@ export interface ComponentItem {
   sourceCode: string;
   credit?: CreditInfo;
   defaultZoom?: number;
+  hidden?: boolean;
 }
 
 export const COMPONENTS_REGISTRY: ComponentItem[] = [
   {
     id: "wooden-matrix-clock",
+    hidden: true,
     name: "Wooden matrix clock",
     category: "INTERACTIVE",
     tag: "3D HARDWARE",
@@ -130,6 +133,7 @@ export function Demo() {
   },
   {
     id: "guitar-string",
+    hidden: true,
     name: "Guitar string",
     category: "INTERACTIVE",
     tag: "GUITAR STRING",
@@ -229,4 +233,30 @@ export function Demo() {
 }`,
     sourceCode: itineraryCarouselCode,
   },
+  {
+    id: "liquid-drain-button",
+    name: "Liquid drain button",
+    category: "INTERACTIVE",
+    tag: "WEBGL BUTTON",
+    title: "A skeuomorphic concave porcelain sink button filled with real-time WebGL2 water, a reactive rubber duck, and a fixed-pitch steel pull-chain.",
+    description: "A skeuomorphic concave porcelain sink button filled with real-time WebGL2 water, a reactive rubber duck, and a fixed-pitch steel pull-chain.",
+    dependencies: ["three"],
+    defaultZoom: 1.0,
+    interactionType: "Hover across the water to push ripples and steer the duck. Click the button or stretch and release the side pull-chain to drain and refill.",
+    props: [
+      { prop: "label?", type: "string", description: "Carved word rendered inside the basin (default: 'drain')." },
+      { prop: "isDark?", type: "boolean", description: "Dark or light basin theme (default: false)." },
+      { prop: "shouldReduceMotion?", type: "boolean", description: "Reduce ambient bob and wave tilt motion (default: false)." },
+      { prop: "previewScale?", type: "number", description: "Native WebGL/SVG render scale factor (default: 1)." },
+    ],
+    installCommand: "npx shadcn@latest add https://shrid.site/r/liquid-drain-button.json",
+    howToUse: `import { LiquidDrainButton } from "@/components/ui/liquid-drain-button";
+
+export function Demo() {
+  return <LiquidDrainButton label="drain" previewScale={1.8} />;
+}`,
+    sourceCode: liquidDrainButtonCode,
+  },
 ];
+
+export const VISIBLE_COMPONENTS = COMPONENTS_REGISTRY.filter((c) => !c.hidden);

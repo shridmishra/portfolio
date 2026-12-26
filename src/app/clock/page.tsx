@@ -5,10 +5,37 @@ import { ArrowLeft } from "lucide-react";
 import { WoodenMatrixClockPreview } from "@/src/components/ui-showcase/WoodenMatrixClockPreview";
 import { Button } from "@/src/components/ui/button";
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://shrid.site";
+
 export const metadata: Metadata = {
   title: "Wooden Frame Dot Matrix Clock — 3D Three.js Smart Display",
   description:
     "A photorealistic 3D wooden smart clock with a 64x32 LED dot matrix display, weather forecast from reference hardware, live clock, and orbit controls built with Three.js.",
+  openGraph: {
+    type: "website",
+    url: `${siteUrl}/clock`,
+    title: "Wooden matrix clock · Shrid UI",
+    description:
+      "A photorealistic 3D wooden smart clock with a 64x32 LED dot matrix display, weather forecast from reference hardware, live clock, and orbit controls built with Three.js.",
+    siteName: "Shrid Mishra",
+    images: [
+      {
+        url: `${siteUrl}/og/ui/wooden-matrix-clock.png`,
+        width: 1200,
+        height: 630,
+        alt: "Wooden matrix clock component preview",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@ShridMishra",
+    creator: "@ShridMishra",
+    title: "Wooden matrix clock · Shrid UI",
+    description:
+      "A photorealistic 3D wooden smart clock with a 64x32 LED dot matrix display, weather forecast from reference hardware, live clock, and orbit controls built with Three.js.",
+    images: [`${siteUrl}/og/ui/wooden-matrix-clock.png`],
+  },
 };
 
 export default function ClockPage() {

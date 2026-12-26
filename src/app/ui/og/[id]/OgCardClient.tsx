@@ -1,0 +1,235 @@
+"use client";
+
+import * as React from "react";
+import { MangoCardsPreview } from "@/src/components/ui-showcase/MangoCardsPreview";
+import { MediaPlayerPreview } from "@/src/components/ui-showcase/MediaPlayerPreview";
+import { ColorPalettePreview } from "@/src/components/ui-showcase/ColorPalettePreview";
+import { GuitarStringPreview } from "@/src/components/ui-showcase/GuitarStringPreview";
+import { StampCollectionPreview } from "@/src/components/ui-showcase/StampCollectionPreview";
+import { FabricButtonSwitchPreview } from "@/src/components/ui-showcase/FabricButtonSwitchPreview";
+import { ItineraryCarousel } from "@/src/components/ui/itinerary-carousel";
+import { WoodenMatrixClock } from "@/src/components/ui/wooden-matrix-clock";
+import { LiquidDrainButton } from "@/src/components/ui/liquid-drain-button";
+import { cn } from "@/src/lib/utils";
+
+interface OgLayoutConfig {
+  lines: string[];
+  titleSizeClass?: string;
+  stageClassName?: string;
+  rightZoneClassName?: string;
+}
+
+const OG_LAYOUTS: Record<string, OgLayoutConfig> = {
+  "liquid-drain-button": {
+    lines: ["Liquid drain", "button"],
+    titleSizeClass: "text-[58px]",
+    rightZoneClassName: "w-[760px] pr-6",
+  },
+  "wooden-matrix-clock": {
+    lines: ["Wooden", "matrix clock"],
+    titleSizeClass: "text-[56px]",
+    rightZoneClassName: "w-[760px]",
+  },
+  "mango-cards": {
+    lines: ["Mango", "cards"],
+    titleSizeClass: "text-[66px]",
+    rightZoneClassName: "w-[760px] pr-6",
+  },
+  "media-player": {
+    lines: ["Media", "player"],
+    titleSizeClass: "text-[66px]",
+    rightZoneClassName: "w-[720px] pr-6",
+  },
+  "color-palette-showcase": {
+    lines: ["Color palette", "showcase"],
+    titleSizeClass: "text-[54px]",
+    rightZoneClassName: "w-[780px] pr-0 overflow-hidden",
+  },
+  "guitar-string": {
+    lines: ["Guitar", "string"],
+    titleSizeClass: "text-[66px]",
+    rightZoneClassName: "w-[750px] pr-7",
+  },
+  "stamp-collection": {
+    lines: ["Stamp", "collection"],
+    titleSizeClass: "text-[62px]",
+    rightZoneClassName: "w-[760px] pr-4",
+  },
+  "fabric-button-switch": {
+    lines: ["Fabric button", "switch"],
+    titleSizeClass: "text-[56px]",
+    rightZoneClassName: "w-[740px] pr-6",
+  },
+  "itinerary-carousel": {
+    lines: ["Itinerary", "carousel"],
+    titleSizeClass: "text-[62px]",
+    rightZoneClassName: "w-[760px] pr-6",
+  },
+};
+
+export function OgCardClient({ id, name }: { id: string; name: string }) {
+  const [ready, setReady] = React.useState(false);
+
+  React.useLayoutEffect(() => {
+    document.documentElement.classList.remove("dark");
+    document.documentElement.style.colorScheme = "light";
+  }, []);
+
+  React.useEffect(() => {
+    let cancelled = false;
+    const wait = async () => {
+      try {
+        await document.fonts.ready;
+      } catch {
+        // Ignore font readiness failure
+      }
+      if (!cancelled) {
+        setReady(true);
+      }
+    };
+    wait();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const layout = OG_LAYOUTS[id] ?? {
+    lines: [name],
+    titleSizeClass: "text-[58px]",
+    rightZoneClassName: "w-[740px]",
+  };
+
+  const renderPreview = () => {
+    switch (id) {
+      case "liquid-drain-button":
+        return (
+          <div className="flex items-center justify-center translate-x-2">
+            <LiquidDrainButton
+              label="drain"
+              isDark={false}
+              shouldReduceMotion={true}
+              previewScale={3.0}
+            />
+          </div>
+        );
+      case "wooden-matrix-clock":
+        return (
+          <div className="w-[740px] h-[600px] flex items-center justify-center">
+            <WoodenMatrixClock
+              mode="weather"
+              finish="walnut"
+              theme="amber"
+              isPowerOn={true}
+              soundEnabled={false}
+              className="w-full h-full [&_span]:hidden"
+            />
+          </div>
+        );
+      case "mango-cards":
+        return (
+          <div className="scale-[0.90] origin-center flex items-center justify-center">
+            <div className="flex flex-row gap-7 items-center justify-center [&>div]:flex-row [&>div]:gap-7">
+              <MangoCardsPreview />
+            </div>
+          </div>
+        );
+      case "media-player":
+        return (
+          <div className="scale-[1.32] origin-center flex items-center justify-center">
+            <MediaPlayerPreview />
+          </div>
+        );
+      case "color-palette-showcase":
+        return (
+          <div className="w-[780px] h-[630px] flex items-center justify-center overflow-hidden [&_iframe]:rounded-none">
+            <ColorPalettePreview isSidebarOpen={false} scale={0.78} />
+          </div>
+        );
+      case "guitar-string":
+        return (
+          <div className="w-[720px] flex items-center justify-center">
+            <GuitarStringPreview className="p-0 [&>div:first-child]:hidden [&>p:last-child]:hidden [&>div]:shadow-xl" />
+          </div>
+        );
+      case "stamp-collection":
+        return (
+          <div className="scale-[0.86] origin-center flex items-center justify-center">
+            <StampCollectionPreview embedded />
+          </div>
+        );
+      case "fabric-button-switch":
+        return (
+          <div className="w-[460px] shrink-0 scale-[1.24] origin-center flex items-center justify-center">
+            <FabricButtonSwitchPreview embedded />
+          </div>
+        );
+      case "itinerary-carousel":
+        return (
+          <div className="w-[656px] h-[528px] rounded-[28px] overflow-hidden shadow-2xl ring-1 ring-black/10 relative">
+            <div className="w-[820px] h-[660px] origin-top-left scale-[0.8]">
+              <ItineraryCarousel
+                embedded={true}
+                showHeader={false}
+                soundEnabled={false}
+              />
+            </div>
+          </div>
+        );
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <div
+      id="og-canvas"
+      data-og-ready={ready ? "true" : "false"}
+      className="relative w-[1200px] h-[630px] bg-white text-neutral-950 overflow-hidden font-sans select-none"
+    >
+      {/* Top-left Brand Lockup: Pinkish Circle + SHRD Wordmark */}
+      <div className="absolute top-[56px] left-[68px] z-30 flex items-center gap-3.5">
+        <img
+          src="/favicon/android-chrome-512x512.png"
+          alt="Shrid"
+          width={38}
+          height={38}
+          className="size-[38px] rounded-full shrink-0 ring-1 ring-black/5"
+        />
+        <div className="relative w-[122px] h-[16px] overflow-hidden shrink-0">
+          <img
+            src="/assets/logo.svg"
+            alt="SHRD"
+            className="absolute max-w-none w-[153.6px] h-[35.5px] -left-[18.6px] -top-[9.3px]"
+          />
+        </div>
+      </div>
+
+      {/* Bottom-left Component Title Only */}
+      <div className="absolute bottom-[60px] left-[68px] z-30 max-w-[390px]">
+        <h1
+          className={cn(
+            "font-sans font-bold leading-[1.02] tracking-[-0.038em] text-neutral-950",
+            layout.titleSizeClass
+          )}
+        >
+          {layout.lines.map((line, i) => (
+            <span key={i} className="block">
+              {line}
+            </span>
+          ))}
+        </h1>
+      </div>
+
+      {/* Right Component Showcase Zone */}
+      <div
+        className={cn(
+          "absolute inset-y-0 right-0 flex items-center justify-center z-10",
+          layout.rightZoneClassName,
+          layout.stageClassName
+        )}
+      >
+        {renderPreview()}
+      </div>
+    </div>
+  );
+}
