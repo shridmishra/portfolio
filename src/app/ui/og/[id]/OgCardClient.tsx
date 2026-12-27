@@ -10,6 +10,7 @@ import { FabricButtonSwitchPreview } from "@/src/components/ui-showcase/FabricBu
 import { ItineraryCarousel } from "@/src/components/ui/itinerary-carousel";
 import { WoodenMatrixClock } from "@/src/components/ui/wooden-matrix-clock";
 import { LiquidDrainButton } from "@/src/components/ui/liquid-drain-button";
+import { FireworkCelebrate } from "@/src/components/ui/firework-celebrate";
 import { cn } from "@/src/lib/utils";
 
 interface OgLayoutConfig {
@@ -23,6 +24,11 @@ const OG_LAYOUTS: Record<string, OgLayoutConfig> = {
   "liquid-drain-button": {
     lines: ["Liquid drain", "button"],
     titleSizeClass: "text-[58px]",
+    rightZoneClassName: "w-[760px] pr-6",
+  },
+  "firework-celebrate": {
+    lines: ["Firework", "bomb box"],
+    titleSizeClass: "text-[60px]",
     rightZoneClassName: "w-[760px] pr-6",
   },
   "wooden-matrix-clock": {
@@ -112,6 +118,17 @@ export function OgCardClient({ id, name }: { id: string; name: string }) {
             />
           </div>
         );
+      case "firework-celebrate":
+        return (
+          <div className="flex items-center justify-center w-[420px] h-[440px] scale-[1.58] origin-center -translate-y-3">
+            <FireworkCelebrate
+              embedded={true}
+              theme="dark"
+              initialIntensity={7}
+              skyMode="light"
+            />
+          </div>
+        );
       case "wooden-matrix-clock":
         return (
           <div className="w-[740px] h-[600px] flex items-center justify-center">
@@ -186,26 +203,22 @@ export function OgCardClient({ id, name }: { id: string; name: string }) {
       data-og-ready={ready ? "true" : "false"}
       className="relative w-[1200px] h-[630px] bg-white text-neutral-950 overflow-hidden font-sans select-none"
     >
-      {/* Top-left Brand Lockup: Pinkish Circle + SHRD Wordmark */}
-      <div className="absolute top-[56px] left-[68px] z-30 flex items-center gap-3.5">
+      {/* Top-left Brand Lockup: Cat Circle + shridmishra Wordmark */}
+      <div className="absolute top-[56px] left-[68px] z-30 flex items-center gap-3">
         <img
           src="/favicon/android-chrome-512x512.png"
-          alt="Shrid"
-          width={38}
-          height={38}
-          className="size-[38px] rounded-full shrink-0 ring-1 ring-black/5"
+          alt="Shrid Mishra"
+          width={40}
+          height={40}
+          className="size-[40px] rounded-full shrink-0 ring-1 ring-black/10"
         />
-        <div className="relative w-[122px] h-[16px] overflow-hidden shrink-0">
-          <img
-            src="/assets/logo.svg"
-            alt="SHRD"
-            className="absolute max-w-none w-[153.6px] h-[35.5px] -left-[18.6px] -top-[9.3px]"
-          />
-        </div>
+        <span className="font-sans text-[22px] font-bold tracking-[-0.03em] text-neutral-950 leading-none">
+          shridmishra
+        </span>
       </div>
 
-      {/* Bottom-left Component Title Only */}
-      <div className="absolute bottom-[60px] left-[68px] z-30 max-w-[390px]">
+      {/* Left Component Title (vertically centered to clear social card overlays) */}
+      <div className="absolute top-1/2 -translate-y-1/2 left-[68px] z-30 max-w-[390px]">
         <h1
           className={cn(
             "font-sans font-bold leading-[1.02] tracking-[-0.038em] text-neutral-950",

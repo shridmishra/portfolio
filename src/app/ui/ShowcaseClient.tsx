@@ -21,6 +21,7 @@ import { FabricButtonSwitchPreview } from "@/src/components/ui-showcase/FabricBu
 import { ItineraryCarouselPreview } from "@/src/components/ui-showcase/ItineraryCarouselPreview";
 import { WoodenMatrixClockPreview } from "@/src/components/ui-showcase/WoodenMatrixClockPreview";
 import { LiquidDrainButtonPreview } from "@/src/components/ui-showcase/LiquidDrainButtonPreview";
+import { FireworkCelebratePreview } from "@/src/components/ui-showcase/FireworkCelebratePreview";
 import { CodeDrawer } from "@/src/components/ui-showcase/CodeDrawer";
 
 const CATEGORIES = ["CARDS", "MEDIA", "INTERACTIVE"] as const;
@@ -88,6 +89,8 @@ function ShowcaseContent({ initialId }: { initialId: string }) {
         return <WoodenMatrixClockPreview embedded />;
       case "liquid-drain-button":
         return <LiquidDrainButtonPreview embedded />;
+      case "firework-celebrate":
+        return <FireworkCelebratePreview embedded />;
       default:
         return <MangoCardsPreview />;
     }
@@ -269,7 +272,8 @@ function ShowcaseContent({ initialId }: { initialId: string }) {
             "relative w-full h-full rounded-[28px] md:rounded-[32px] bg-stage-card border border-border/35 flex flex-col items-center justify-center transition-all duration-300 overflow-hidden",
             activeComponent.id === "wooden-matrix-clock" ||
               activeComponent.id === "color-palette-showcase" ||
-              activeComponent.id === "itinerary-carousel"
+              activeComponent.id === "itinerary-carousel" ||
+              activeComponent.id === "firework-celebrate"
               ? "p-0"
               : "p-4 sm:p-6 md:p-8"
           )}
@@ -334,7 +338,8 @@ function ShowcaseContent({ initialId }: { initialId: string }) {
               "w-full h-full flex-1 flex items-center justify-center relative z-10",
               (activeComponent.id === "color-palette-showcase" ||
                 activeComponent.id === "itinerary-carousel" ||
-                activeComponent.id === "wooden-matrix-clock") &&
+                activeComponent.id === "wooden-matrix-clock" ||
+                activeComponent.id === "firework-celebrate") &&
                 "absolute inset-0"
             )}
           >
@@ -353,7 +358,8 @@ function ShowcaseContent({ initialId }: { initialId: string }) {
                     scale:
                       activeComponent.id === "color-palette-showcase" ||
                       activeComponent.id === "itinerary-carousel" ||
-                      activeComponent.id === "wooden-matrix-clock"
+                      activeComponent.id === "wooden-matrix-clock" ||
+                      activeComponent.id === "firework-celebrate"
                         ? 1
                         : (activeComponent.defaultZoom ?? 1),
                   }}

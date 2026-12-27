@@ -8,6 +8,7 @@ import {
   itineraryCarouselCode,
   woodenMatrixClockCode,
   liquidDrainButtonCode,
+  fireworkCelebrateCode,
 } from "./code-strings";
 
 export interface PropDefinition {
@@ -256,6 +257,34 @@ export function Demo() {
   return <LiquidDrainButton label="drain" previewScale={1.8} />;
 }`,
     sourceCode: liquidDrainButtonCode,
+  },
+  {
+    id: "firework-celebrate",
+    name: "Firework bomb box",
+    category: "INTERACTIVE",
+    tag: "WEBGL FIREWORK",
+    title: "A tactile Three.js paper firecracker cake box with a draggable woven visco fuse rope, dynamic mortar holes, and a ballistic Canvas 2D firework engine.",
+    description: "A tactile Three.js paper firecracker cake box with a draggable woven visco fuse rope, dynamic mortar holes, and a ballistic Canvas 2D firework engine.",
+    dependencies: ["three", "motion", "lucide-react", "radix-ui"],
+    defaultZoom: 1.0,
+    interactionType: "Drag the hanging braided red fuse cord down to open more mortar holes (1 to 22 bursts). Click Ignite to burn the fuse, dock the box, and fire rapid aerial salvos.",
+    props: [
+      { prop: "theme?", type: "'light' | 'dark'", description: "Controlled paper wrapper theme (matte red dark, unbleached kraft light)." },
+      { prop: "initialTheme?", type: "'light' | 'dark'", description: "Initial uncontrolled theme mode (default: 'dark')." },
+      { prop: "intensity?", type: "number", description: "Controlled fuse rope length level from 1 to 16." },
+      { prop: "initialIntensity?", type: "number", description: "Initial uncontrolled fuse level (default: 7)." },
+      { prop: "buttonLabel?", type: "string", description: "Stamped label printed on the front face (default: 'Ignite')." },
+      { prop: "skyMode?", type: "'auto' | 'dark' | 'light'", description: "Firework canvas blending mode (default: 'auto')." },
+      { prop: "embedded?", type: "boolean", description: "Omit full-viewport backdrop and theme toggle when embedded." },
+      { prop: "onLaunch?", type: "(intensity: number, burstCount: number) => void", description: "Callback fired when the fuse finishes burning and launches." },
+    ],
+    installCommand: "npx shadcn@latest add https://shrid.site/r/firework-celebrate.json",
+    howToUse: `import { FireworkCelebrate } from "@/components/ui/firework-celebrate";
+
+export function Demo() {
+  return <FireworkCelebrate embedded initialIntensity={7} />;
+}`,
+    sourceCode: fireworkCelebrateCode,
   },
 ];
 
