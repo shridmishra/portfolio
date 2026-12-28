@@ -9,6 +9,7 @@ import {
   woodenMatrixClockCode,
   liquidDrainButtonCode,
   fireworkCelebrateCode,
+  timeInputCode,
 } from "./code-strings";
 
 export interface PropDefinition {
@@ -285,6 +286,35 @@ export function Demo() {
   return <FireworkCelebrate embedded initialIntensity={7} />;
 }`,
     sourceCode: fireworkCelebrateCode,
+  },
+  {
+    id: "time-input",
+    name: "Sand time input",
+    category: "INTERACTIVE",
+    tag: "WEBGL TIMER",
+    title: "A tactile WebGL desert timer input where dragging the sand floor morphs through a sundial, hourglass, armillary sphere, camel caravan, and the Great Pyramids with a full 24-hour sky cycle.",
+    description: "A tactile WebGL desert timer input where dragging the sand floor morphs through a sundial, hourglass, armillary sphere, camel caravan, and the Great Pyramids with a full 24-hour sky cycle.",
+    dependencies: ["motion", "lucide-react"],
+    defaultZoom: 1.0,
+    interactionType: "Drag the sand floor left or right from 15 seconds to 24 hours to morph each epoch out of particles, edit the readout directly, click Start to morph the action bar, and Fast-forward through the 24-hour day-to-night cycle.",
+    props: [
+      { prop: "theme?", type: "'light' | 'dark'", description: "Controlled light or dark card theme override." },
+      { prop: "initialTheme?", type: "'light' | 'dark'", description: "Initial uncontrolled theme mode (default: 'light')." },
+      { prop: "onThemeChange?", type: "(theme: 'light' | 'dark') => void", description: "Callback when standalone theme toggle changes." },
+      { prop: "embedded?", type: "boolean", description: "Hide standalone floating corner theme toggle when embedded." },
+      { prop: "initialValue?", type: "number", description: "Starting numeric duration value (default: 5)." },
+      { prop: "initialUnit?", type: "'sec' | 'min' | 'hr'", description: "Starting time unit (default: 'min')." },
+      { prop: "onStart?", type: "(totalSeconds: number) => void", description: "Callback fired when timer starts." },
+      { prop: "onComplete?", type: "() => void", description: "Callback fired when countdown reaches zero." },
+      { prop: "onReset?", type: "() => void", description: "Callback fired when timer resets to input mode." },
+    ],
+    installCommand: "npx shadcn@latest add https://shrid.site/r/time-input.json",
+    howToUse: `import { TimeInput } from "@/components/ui/time-input";
+
+export function Demo() {
+  return <TimeInput embedded initialValue={5} initialUnit="min" />;
+}`,
+    sourceCode: timeInputCode,
   },
 ];
 

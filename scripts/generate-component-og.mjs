@@ -16,11 +16,13 @@ const COMPONENT_IDS = [
   "itinerary-carousel",
   "liquid-drain-button",
   "firework-celebrate",
+  "time-input",
 ];
 
 const SETTLE_MS = {
   "liquid-drain-button": 2400,
   "firework-celebrate": 2600,
+  "time-input": 2600,
   "wooden-matrix-clock": 2600,
   "color-palette-showcase": 2600,
   "media-player": 2200,

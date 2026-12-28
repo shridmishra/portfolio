@@ -11,6 +11,7 @@ import { ItineraryCarousel } from "@/src/components/ui/itinerary-carousel";
 import { WoodenMatrixClock } from "@/src/components/ui/wooden-matrix-clock";
 import { LiquidDrainButton } from "@/src/components/ui/liquid-drain-button";
 import { FireworkCelebrate } from "@/src/components/ui/firework-celebrate";
+import { TimeInput } from "@/src/components/ui/time-input";
 import { cn } from "@/src/lib/utils";
 
 interface OgLayoutConfig {
@@ -30,6 +31,11 @@ const OG_LAYOUTS: Record<string, OgLayoutConfig> = {
     lines: ["Firework", "bomb box"],
     titleSizeClass: "text-[60px]",
     rightZoneClassName: "w-[760px] pr-6",
+  },
+  "time-input": {
+    lines: ["Sand time", "input"],
+    titleSizeClass: "text-[60px]",
+    rightZoneClassName: "w-[760px] pr-8",
   },
   "wooden-matrix-clock": {
     lines: ["Wooden", "matrix clock"],
@@ -126,6 +132,17 @@ export function OgCardClient({ id, name }: { id: string; name: string }) {
               theme="dark"
               initialIntensity={7}
               skyMode="light"
+            />
+          </div>
+        );
+      case "time-input":
+        return (
+          <div className="w-[620px] scale-[1.06] origin-center flex items-center justify-center">
+            <TimeInput
+              embedded={true}
+              theme="light"
+              initialValue={24}
+              initialUnit="hr"
             />
           </div>
         );

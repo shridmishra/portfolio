@@ -22,6 +22,7 @@ import { ItineraryCarouselPreview } from "@/src/components/ui-showcase/Itinerary
 import { WoodenMatrixClockPreview } from "@/src/components/ui-showcase/WoodenMatrixClockPreview";
 import { LiquidDrainButtonPreview } from "@/src/components/ui-showcase/LiquidDrainButtonPreview";
 import { FireworkCelebratePreview } from "@/src/components/ui-showcase/FireworkCelebratePreview";
+import { TimeInputPreview } from "@/src/components/ui-showcase/TimeInputPreview";
 import { CodeDrawer } from "@/src/components/ui-showcase/CodeDrawer";
 
 const CATEGORIES = ["CARDS", "MEDIA", "INTERACTIVE"] as const;
@@ -91,6 +92,8 @@ function ShowcaseContent({ initialId }: { initialId: string }) {
         return <LiquidDrainButtonPreview embedded />;
       case "firework-celebrate":
         return <FireworkCelebratePreview embedded />;
+      case "time-input":
+        return <TimeInputPreview embedded />;
       default:
         return <MangoCardsPreview />;
     }
