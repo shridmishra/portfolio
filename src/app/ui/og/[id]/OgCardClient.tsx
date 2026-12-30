@@ -1,12 +1,10 @@
 "use client";
 
 import * as React from "react";
-import { MangoCardsPreview } from "@/src/components/ui-showcase/MangoCardsPreview";
 import { MediaPlayerPreview } from "@/src/components/ui-showcase/MediaPlayerPreview";
 import { ColorPalettePreview } from "@/src/components/ui-showcase/ColorPalettePreview";
 import { GuitarStringPreview } from "@/src/components/ui-showcase/GuitarStringPreview";
 import { StampCollectionPreview } from "@/src/components/ui-showcase/StampCollectionPreview";
-import { FabricButtonSwitchPreview } from "@/src/components/ui-showcase/FabricButtonSwitchPreview";
 import { ItineraryCarousel } from "@/src/components/ui/itinerary-carousel";
 import { WoodenMatrixClock } from "@/src/components/ui/wooden-matrix-clock";
 import { LiquidDrainButton } from "@/src/components/ui/liquid-drain-button";
@@ -22,6 +20,11 @@ interface OgLayoutConfig {
 }
 
 const OG_LAYOUTS: Record<string, OgLayoutConfig> = {
+  "toy-flip-phone": {
+    lines: ["Toy flip", "phone"],
+    titleSizeClass: "text-[62px]",
+    rightZoneClassName: "w-[740px] pr-6",
+  },
   "liquid-drain-button": {
     lines: ["Liquid drain", "button"],
     titleSizeClass: "text-[58px]",
@@ -42,11 +45,6 @@ const OG_LAYOUTS: Record<string, OgLayoutConfig> = {
     titleSizeClass: "text-[56px]",
     rightZoneClassName: "w-[760px]",
   },
-  "mango-cards": {
-    lines: ["Mango", "cards"],
-    titleSizeClass: "text-[66px]",
-    rightZoneClassName: "w-[760px] pr-6",
-  },
   "media-player": {
     lines: ["Media", "player"],
     titleSizeClass: "text-[66px]",
@@ -66,11 +64,6 @@ const OG_LAYOUTS: Record<string, OgLayoutConfig> = {
     lines: ["Stamp", "collection"],
     titleSizeClass: "text-[62px]",
     rightZoneClassName: "w-[760px] pr-4",
-  },
-  "fabric-button-switch": {
-    lines: ["Fabric button", "switch"],
-    titleSizeClass: "text-[56px]",
-    rightZoneClassName: "w-[740px] pr-6",
   },
   "itinerary-carousel": {
     lines: ["Itinerary", "carousel"],
@@ -113,6 +106,17 @@ export function OgCardClient({ id, name }: { id: string; name: string }) {
 
   const renderPreview = () => {
     switch (id) {
+      case "toy-flip-phone":
+        return (
+          <div className="flex items-center justify-center w-[640px] h-[590px]">
+            <img
+              src="/models/toy-flip-phone-preview.webp"
+              alt="Toy flip phone preview"
+              draggable={false}
+              className="h-[540px] w-auto object-contain drop-shadow-[0_24px_38px_rgba(45,24,38,0.22)]"
+            />
+          </div>
+        );
       case "liquid-drain-button":
         return (
           <div className="flex items-center justify-center translate-x-2">
@@ -159,14 +163,6 @@ export function OgCardClient({ id, name }: { id: string; name: string }) {
             />
           </div>
         );
-      case "mango-cards":
-        return (
-          <div className="scale-[0.90] origin-center flex items-center justify-center">
-            <div className="flex flex-row gap-7 items-center justify-center [&>div]:flex-row [&>div]:gap-7">
-              <MangoCardsPreview />
-            </div>
-          </div>
-        );
       case "media-player":
         return (
           <div className="scale-[1.32] origin-center flex items-center justify-center">
@@ -189,12 +185,6 @@ export function OgCardClient({ id, name }: { id: string; name: string }) {
         return (
           <div className="scale-[0.86] origin-center flex items-center justify-center">
             <StampCollectionPreview embedded />
-          </div>
-        );
-      case "fabric-button-switch":
-        return (
-          <div className="w-[460px] shrink-0 scale-[1.24] origin-center flex items-center justify-center">
-            <FabricButtonSwitchPreview embedded />
           </div>
         );
       case "itinerary-carousel":

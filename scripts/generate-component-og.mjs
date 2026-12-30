@@ -8,11 +8,10 @@ const OUT_DIR = path.join(ROOT, "public", "og", "ui");
 const CHROME_PATH = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 
 const COMPONENT_IDS = [
-  "mango-cards",
+  "toy-flip-phone",
   "media-player",
   "color-palette-showcase",
   "stamp-collection",
-  "fabric-button-switch",
   "itinerary-carousel",
   "liquid-drain-button",
   "firework-celebrate",
@@ -20,6 +19,7 @@ const COMPONENT_IDS = [
 ];
 
 const SETTLE_MS = {
+  "toy-flip-phone": 1400,
   "liquid-drain-button": 2400,
   "firework-celebrate": 2600,
   "time-input": 2600,

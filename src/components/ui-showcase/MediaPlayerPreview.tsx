@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { StepForward, ListMusic } from "lucide-react";
+import { StepForward, ListMusic, Volume2, VolumeX } from "lucide-react";
 import { HiOutlinePause, HiOutlinePlay } from "react-icons/hi2";
 import { cn } from "@/src/lib/utils";
 import { Button } from "@/src/components/ui/button";
@@ -18,8 +18,19 @@ export function MediaPlayerPreview({ className }: MediaPlayerPreviewProps) {
 
   const [currentVideoIndex, setCurrentVideoIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
+  const [isMuted, setIsMuted] = useState(true);
   const [isPlaylistOpen, setIsPlaylistOpen] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+
+  const toggleMute = () => {
+    setIsMuted((prev) => {
+      const next = !prev;
+      if (videoRef.current) {
+        videoRef.current.muted = next;
+      }
+      return next;
+    });
+  };
 
   const togglePlay = () => {
     if (videoRef.current) {
@@ -53,6 +64,7 @@ export function MediaPlayerPreview({ className }: MediaPlayerPreviewProps) {
     const playVideo = async () => {
       try {
         video.load();
+        video.muted = isMuted;
         if (isPlaying) {
           await video.play();
         }
@@ -106,12 +118,28 @@ export function MediaPlayerPreview({ className }: MediaPlayerPreviewProps) {
               className="absolute inset-0 w-full h-full object-cover opacity-60"
               autoPlay={isPlaying}
               loop
-              muted
+              muted={isMuted}
               playsInline
               onEnded={handleNext}
             >
               <source src={videos[currentVideoIndex].src} type="video/mp4" />
             </video>
+
+            {/* Audio Mute Toggle */}
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-xs"
+              onClick={toggleMute}
+              aria-label={isMuted ? "Unmute video audio" : "Mute video audio"}
+              className="absolute top-2.5 right-2.5 z-10 size-7 rounded-full bg-black/45 backdrop-blur-md text-white/90 hover:bg-black/65 hover:text-white border border-white/10 p-0 cursor-pointer transition-colors"
+            >
+              {isMuted ? (
+                <VolumeX className="size-3.5" aria-hidden="true" />
+              ) : (
+                <Volume2 className="size-3.5" aria-hidden="true" />
+              )}
+            </Button>
 
             {/* Playlist Overlay */}
             <div

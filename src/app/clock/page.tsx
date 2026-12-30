@@ -44,7 +44,7 @@ export default function ClockPage() {
       {/* Header bar */}
       <header className="w-full max-w-5xl flex items-center justify-between mb-4">
         <Button variant="ghost" size="sm" asChild className="rounded-full">
-          <Link href="/ui?c=wooden-matrix-clock" className="flex items-center gap-1.5">
+          <Link href="/ui/wooden-matrix-clock" className="flex items-center gap-1.5">
             <ArrowLeft className="size-4" />
             <span>Showcase</span>
           </Link>

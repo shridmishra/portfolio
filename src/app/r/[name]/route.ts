@@ -10,7 +10,7 @@ export async function GET(
 
   const item = COMPONENTS_REGISTRY.find((c) => c.id === cleanName);
 
-  if (!item) {
+  if (!item || item.hideCode) {
     return NextResponse.json(
       { error: `Component "${cleanName}" not found in registry.` },
       { status: 404 }

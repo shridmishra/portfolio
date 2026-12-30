@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="color-palette-showcase color-palette palette" data-waive-off-grid="paint-dot markers sit on organic radial offsets inside palette curve">
+  <path d="M12 2C6.477 2 2 6.477 2 12C2 17.523 6.477 22 12 22C13.657 22 14.5 20.88 14.5 19.75C14.5 19.1 14.2 18.55 13.8 18.1C13.45 17.7 13.2 17.2 13.2 16.65C13.2 15.5 14.15 14.5 15.35 14.5L17.5 14.5C20 14.5 22 12.65 22 10.2C22 5.65 17.523 2 12 2Z"/>
+  <path d="M7.5 11.5h.01" data-role="detail"/>
+  <path d="M10.5 7.5h.01" data-role="detail"/>
+  <path d="M15.5 7.5h.01" data-role="detail"/>
+  <path d="M17.5 11h.01" data-role="detail"/>
+  <path d="M12 2C6.477 2 2 6.477 2 12C2 17.523 6.477 22 12 22C13.657 22 14.5 20.88 14.5 19.75C14.5 19.1 14.2 18.55 13.8 18.1C13.45 17.7 13.2 17.2 13.2 16.65C13.2 15.5 14.15 14.5 15.35 14.5L17.5 14.5C20 14.5 22 12.65 22 10.2C22 5.65 17.523 2 12 2Z" data-role="silhouette"/>
+</svg>

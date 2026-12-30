@@ -90,6 +90,7 @@ export function useThemeTransition() {
 
 export interface ThemeToggleProps extends React.ComponentProps<typeof Button> {
   iconSize?: number;
+  icon?: React.ReactNode;
   showTooltip?: boolean;
   tooltipSide?: "top" | "bottom" | "left" | "right";
 }
@@ -99,6 +100,7 @@ export function ThemeToggle({
   size = "icon",
   variant = "ghost",
   iconSize,
+  icon,
   showTooltip = true,
   tooltipSide = "bottom",
   onClick,
@@ -124,10 +126,12 @@ export function ThemeToggle({
       className={cn("rounded-full cursor-pointer", className)}
       {...props}
     >
-      <ThemeToggleIcon
-        size={calculatedIconSize}
-        className="text-foreground shrink-0 transition-transform duration-300 active:scale-90"
-      />
+      {icon ?? (
+        <ThemeToggleIcon
+          size={calculatedIconSize}
+          className="text-foreground shrink-0 transition-transform duration-300 active:scale-90"
+        />
+      )}
       <span className="sr-only">Toggle theme</span>
     </Button>
   );

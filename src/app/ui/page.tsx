@@ -1,30 +1,14 @@
 import type { Metadata } from "next";
-import { VISIBLE_COMPONENTS } from "@/src/components/ui-showcase/registry";
 import { ShowcaseClient, DEFAULT_COMPONENT } from "./ShowcaseClient";
+import { VISIBLE_COMPONENTS } from "@/src/components/ui-showcase/registry";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://shrid.site";
 
-type SearchParams = Promise<{ c?: string | string[] }>;
-
-function resolveComponent(raw?: string | string[]) {
-  const id = typeof raw === "string" ? raw : undefined;
-  return (
-    VISIBLE_COMPONENTS.find((item) => item.id === id) ??
+export const metadata: Metadata = (() => {
+  const component =
     VISIBLE_COMPONENTS.find((item) => item.id === DEFAULT_COMPONENT) ??
-    VISIBLE_COMPONENTS[0]
-  );
-}
-
-export async function generateMetadata({
-  searchParams,
-}: {
-  searchParams: SearchParams;
-}): Promise<Metadata> {
-  const params = await searchParams;
-  const hasExplicitId = typeof params.c === "string" && VISIBLE_COMPONENTS.some((item) => item.id === params.c);
-  const component = resolveComponent(params.c);
+    VISIBLE_COMPONENTS[0];
   const title = `${component.name} · Shrid UI`;
-  const canonicalPath = hasExplicitId ? `/ui?c=${component.id}` : "/ui";
   const ogImageUrl = `${siteUrl}/og/ui/${component.id}.png`;
 
   return {
@@ -33,11 +17,11 @@ export async function generateMetadata({
     },
     description: component.description,
     alternates: {
-      canonical: canonicalPath,
+      canonical: "/ui",
     },
     openGraph: {
       type: "website",
-      url: `${siteUrl}${canonicalPath}`,
+      url: `${siteUrl}/ui`,
       title,
       description: component.description,
       siteName: "Shrid Mishra",
@@ -59,15 +43,8 @@ export async function generateMetadata({
       images: [ogImageUrl],
     },
   };
-}
+})();
 
-export default async function ShowcasePage({
-  searchParams,
-}: {
-  searchParams: SearchParams;
-}) {
-  const params = await searchParams;
-  const component = resolveComponent(params.c);
-
-  return <ShowcaseClient initialId={component.id} />;
+export default function ShowcasePage() {
+  return <ShowcaseClient initialId={DEFAULT_COMPONENT} />;
 }

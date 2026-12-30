@@ -1,0 +1,20 @@
+product: Personal portfolio and interactive UI component showcase (Shrid UI)
+personality: [calm, tactile, precise]
+sizes: [16, 20]
+dir: src/components/icons
+avoid: [letters or numbers inside icons, sparkle or AI star icons]
+
+dna:
+  style: duotone
+  stroke: 1.5
+  grid: 24
+  padding: 1
+  keylines: { circle: 20, square: 18, portrait: [16, 20], landscape: [20, 16] }
+  corners: { family: squircle, radius: { large: 3.5, small: 1.5 }, largeThreshold: 8 }
+  caps: round
+  joins: round
+  angles: [0, 45, 90]
+  detail: low
+  minGap: 2
+  badge: { position: bottom-right, size: 8, gap: 2 }
+  duotoneOpacity: 0.25
