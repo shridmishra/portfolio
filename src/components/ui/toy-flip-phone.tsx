@@ -558,7 +558,7 @@ function applyToyAbsShader(
         `#include <color_fragment>
         if (uCavityMode == 1) {
           float skirtAO = smoothstep(-0.024, 0.008, vToyLocalPos.z);
-          float ao = mix(0.86, 1.0, skirtAO);
+          float ao = mix(0.80, 1.0, skirtAO);
           diffuseColor.rgb *= vec3(ao);
         } else if (uCavityMode == 2) {
           // Deeper sculpted recessed keypad tray groove (soft neutral AO + gentle top-down bevel bias)
@@ -569,9 +569,9 @@ function applyToyAbsShader(
           float sz = abs(tz);
           float d = pow(pow(sx, 2.6) + pow(sz, 2.6), 1.0 / 2.6);
           float dirBias = mix(0.80, 1.24, smoothstep(-0.75, 0.75, tz));
-          float trayTint = (1.0 - smoothstep(0.82, 0.96, d)) * 0.068;
-          float innerShadow = exp(-pow((d - 0.942) / 0.044, 2.0)) * 0.138 * dirBias;
-          float outerLipHighlight = exp(-pow((d - 1.008) / 0.032, 2.0)) * 0.044;
+          float trayTint = (1.0 - smoothstep(0.82, 0.96, d)) * 0.078;
+          float innerShadow = exp(-pow((d - 0.942) / 0.044, 2.0)) * 0.165 * dirBias;
+          float outerLipHighlight = exp(-pow((d - 1.008) / 0.032, 2.0)) * 0.048;
           float shade = 1.0 - frontFace * (trayTint + innerShadow) + frontFace * outerLipHighlight;
           diffuseColor.rgb *= vec3(shade);
         } else if (uCavityMode == 3) {
@@ -579,10 +579,10 @@ function applyToyAbsShader(
           float innerSide = smoothstep(0.012, -0.002, vToyLocalPos.z);
           vec2 q = abs(vec2(vToyLocalPos.x / 0.175, (vToyLocalPos.y - (-0.335)) / 0.270));
           float boxD = pow(pow(q.x, 3.6) + pow(q.y, 3.6), 1.0 / 3.6);
-          float lipCrease = exp(-pow((boxD - 1.015) / 0.046, 2.0)) * 0.070;
-          float outerHighlight = exp(-pow((boxD - 1.075) / 0.038, 2.0)) * 0.028;
+          float lipCrease = exp(-pow((boxD - 1.015) / 0.046, 2.0)) * 0.088;
+          float outerHighlight = exp(-pow((boxD - 1.075) / 0.038, 2.0)) * 0.032;
           float earD = length(vec2(vToyLocalPos.x / 0.125, (vToyLocalPos.y - (-0.695)) / 0.068));
-          float earTint = (1.0 - smoothstep(0.68, 1.15, earD)) * 0.016;
+          float earTint = (1.0 - smoothstep(0.68, 1.15, earD)) * 0.022;
           float shade = 1.0 - innerSide * (lipCrease + earTint) + innerSide * outerHighlight;
           diffuseColor.rgb *= vec3(shade);
         }`
@@ -1004,7 +1004,7 @@ function ToyFlipPhoneStage({
     const envTex = buildStudioEnvironment(renderer)
     const microNormalTex = createMicroGrainNormalTexture()
     scene.environment = envTex
-    scene.environmentIntensity = 0.50
+    scene.environmentIntensity = 0.42
 
     const camera = new THREE.PerspectiveCamera(34, width / height, 0.05, 40)
     camera.position.set(-0.96, 0.08, 2.28)
@@ -1070,31 +1070,31 @@ function ToyFlipPhoneStage({
     }
     controls.addEventListener("start", onControlStart)
 
-    // Clean indirect fill preserving bright white shells while deepening shadow pockets slightly
-    const hemiLight = new THREE.HemisphereLight(0xf8f9fc, 0x7a7f88, 0.19)
+    // Balanced indirect fill preserving bright white shells while deepening shadow pockets
+    const hemiLight = new THREE.HemisphereLight(0xf8f9fc, 0x727882, 0.14)
     scene.add(hemiLight)
 
-    // Tighter shadow frustum & 2048 rear map for crisper contact shadows without dulling colors
-    const keyLight = new THREE.DirectionalLight(0xfffefd, 2.20)
+    // Higher-resolution 4096 key shadow map & tighter radius for crisp ABS self-shadowing
+    const keyLight = new THREE.DirectionalLight(0xfffefd, 2.45)
     keyLight.position.set(-2.06, 2.92, 2.52)
     keyLight.castShadow = true
-    keyLight.shadow.mapSize.set(2048, 2048)
+    keyLight.shadow.mapSize.set(4096, 4096)
     keyLight.shadow.camera.near = 1.2
     keyLight.shadow.camera.far = 6.8
     keyLight.shadow.camera.left = -0.86
     keyLight.shadow.camera.right = 0.86
     keyLight.shadow.camera.top = 0.94
     keyLight.shadow.camera.bottom = -0.94
-    keyLight.shadow.normalBias = 0.0028
-    keyLight.shadow.bias = -0.00014
-    keyLight.shadow.radius = 2.5
+    keyLight.shadow.normalBias = 0.0020
+    keyLight.shadow.bias = -0.00010
+    keyLight.shadow.radius = 1.8
     scene.add(keyLight)
 
-    const fillLight = new THREE.DirectionalLight(0xf7f9fc, 0.44)
+    const fillLight = new THREE.DirectionalLight(0xf7f9fc, 0.34)
     fillLight.position.set(2.75, 0.62, 2.05)
     scene.add(fillLight)
 
-    const rimLight = new THREE.DirectionalLight(0xffffff, 1.36)
+    const rimLight = new THREE.DirectionalLight(0xffffff, 1.44)
     rimLight.position.set(1.28, 2.28, -2.88)
     rimLight.castShadow = true
     rimLight.shadow.mapSize.set(2048, 2048)
@@ -1104,9 +1104,9 @@ function ToyFlipPhoneStage({
     rimLight.shadow.camera.right = 0.86
     rimLight.shadow.camera.top = 0.94
     rimLight.shadow.camera.bottom = -0.94
-    rimLight.shadow.normalBias = 0.0028
-    rimLight.shadow.bias = -0.00014
-    rimLight.shadow.radius = 2.7
+    rimLight.shadow.normalBias = 0.0022
+    rimLight.shadow.bias = -0.00012
+    rimLight.shadow.radius = 2.0
     scene.add(rimLight)
 
     // Grounded soft studio contact shadow visible beneath BOTH open & closed phone views
@@ -1116,8 +1116,8 @@ function ToyFlipPhoneStage({
     const sctx = shadowCanvas.getContext("2d")
     if (sctx) {
       const grad = sctx.createRadialGradient(128, 128, 10, 128, 128, 120)
-      grad.addColorStop(0, "rgba(14,16,22,0.44)")
-      grad.addColorStop(0.45, "rgba(14,16,22,0.19)")
+      grad.addColorStop(0, "rgba(14,16,22,0.52)")
+      grad.addColorStop(0.45, "rgba(14,16,22,0.24)")
       grad.addColorStop(1, "rgba(14,16,22,0)")
       sctx.fillStyle = grad
       sctx.fillRect(0, 0, 256, 256)
@@ -2090,7 +2090,7 @@ function ToyFlipPhoneStage({
             })
             const cMode = isLowerInner ? "tray_floor" : isUpperInner ? "upper_inner" : "none"
             applyToyAbsShader(wm, {
-              cacheKey: `toy-white-v14-${cMode}-${isFairing ? "f" : "s"}`,
+              cacheKey: `toy-white-v15-${cMode}-${isFairing ? "f" : "s"}`,
               tintHex: 0xffffff,
               sssStrength: 0.012,
               cavityMode: cMode,
@@ -2123,7 +2123,7 @@ function ToyFlipPhoneStage({
               envMapIntensity: 0.96,
             })
             applyToyAbsShader(km, {
-              cacheKey: `toy-keycap-v10-${isEmbossed ? "emb" : "prt"}`,
+              cacheKey: `toy-keycap-v11-${isEmbossed ? "emb" : "prt"}`,
               tintHex: 0xffffff,
               sssStrength: 0.012,
               cavityMode: isEmbossed ? "none" : "keycap",
