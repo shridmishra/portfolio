@@ -8,6 +8,7 @@ const OUT_DIR = path.join(ROOT, "public", "og", "ui");
 const CHROME_PATH = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 
 const COMPONENT_IDS = [
+  "thank-you-1000",
   "toy-flip-phone",
   "media-player",
   "color-palette-showcase",
@@ -19,6 +20,7 @@ const COMPONENT_IDS = [
 ];
 
 const SETTLE_MS = {
+  "thank-you-1000": 2400,
   "toy-flip-phone": 1400,
   "liquid-drain-button": 2400,
   "firework-celebrate": 2600,

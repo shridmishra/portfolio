@@ -10,6 +10,7 @@ import { WoodenMatrixClock } from "@/src/components/ui/wooden-matrix-clock";
 import { LiquidDrainButton } from "@/src/components/ui/liquid-drain-button";
 import { FireworkCelebrate } from "@/src/components/ui/firework-celebrate";
 import { TimeInput } from "@/src/components/ui/time-input";
+import { ThankYou1000 } from "@/src/components/ui/thank-you-1000";
 import { cn } from "@/src/lib/utils";
 
 interface OgLayoutConfig {
@@ -20,6 +21,11 @@ interface OgLayoutConfig {
 }
 
 const OG_LAYOUTS: Record<string, OgLayoutConfig> = {
+  "thank-you-1000": {
+    lines: ["Thank you", "1000"],
+    titleSizeClass: "text-[60px]",
+    rightZoneClassName: "w-[740px] pr-6",
+  },
   "toy-flip-phone": {
     lines: ["Toy flip", "phone"],
     titleSizeClass: "text-[62px]",
@@ -106,6 +112,17 @@ export function OgCardClient({ id, name }: { id: string; name: string }) {
 
   const renderPreview = () => {
     switch (id) {
+      case "thank-you-1000":
+        return (
+          <div className="w-[700px] h-[490px] rounded-[24px] overflow-hidden ring-1 ring-black/6 shadow-sm">
+            <ThankYou1000
+              embedded={true}
+              hideThemeToggle={true}
+              theme="light"
+              className="w-full h-full min-h-0"
+            />
+          </div>
+        );
       case "toy-flip-phone":
         return (
           <div className="flex items-center justify-center w-[640px] h-[590px]">

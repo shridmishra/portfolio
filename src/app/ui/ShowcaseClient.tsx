@@ -38,6 +38,7 @@ import { LiquidDrainButtonPreview } from "@/src/components/ui-showcase/LiquidDra
 import { FireworkCelebratePreview } from "@/src/components/ui-showcase/FireworkCelebratePreview";
 import { TimeInputPreview } from "@/src/components/ui-showcase/TimeInputPreview";
 import { ToyFlipPhonePreview } from "@/src/components/ui-showcase/ToyFlipPhonePreview";
+import { ThankYou1000Preview } from "@/src/components/ui-showcase/ThankYou1000Preview";
 import { CodeDrawer } from "@/src/components/ui-showcase/CodeDrawer";
 
 export const DEFAULT_COMPONENT = "toy-flip-phone";
@@ -46,6 +47,7 @@ const COMPONENT_ICON_MAP: Record<
   string,
   React.ForwardRefExoticComponent<DuotoneIconProps & React.RefAttributes<SVGSVGElement>>
 > = {
+  "thank-you-1000": WaterDropIcon,
   "toy-flip-phone": FlipPhoneIcon,
   "media-player": MediaDeviceIcon,
   "color-palette-showcase": PaletteIcon,
@@ -105,6 +107,8 @@ export function ShowcaseClient({ initialId = DEFAULT_COMPONENT }: ShowcaseClient
 
   const renderActivePreview = () => {
     switch (activeComponent.id) {
+      case "thank-you-1000":
+        return <ThankYou1000Preview embedded />;
       case "toy-flip-phone":
         return <ToyFlipPhonePreview embedded />;
       case "media-player":
@@ -244,7 +248,8 @@ export function ShowcaseClient({ initialId = DEFAULT_COMPONENT }: ShowcaseClient
         <div
           className={cn(
             "relative w-full h-full rounded-[28px] md:rounded-[32px] bg-stage-card border border-border/35 flex flex-col items-center justify-center transition-all duration-300 overflow-hidden",
-            activeComponent.id === "toy-flip-phone" ||
+            activeComponent.id === "thank-you-1000" ||
+              activeComponent.id === "toy-flip-phone" ||
               activeComponent.id === "wooden-matrix-clock" ||
               activeComponent.id === "color-palette-showcase" ||
               activeComponent.id === "itinerary-carousel" ||
@@ -321,7 +326,8 @@ export function ShowcaseClient({ initialId = DEFAULT_COMPONENT }: ShowcaseClient
           <div
             className={cn(
               "w-full h-full flex-1 flex items-center justify-center relative z-10",
-              (activeComponent.id === "toy-flip-phone" ||
+              (activeComponent.id === "thank-you-1000" ||
+                activeComponent.id === "toy-flip-phone" ||
                 activeComponent.id === "color-palette-showcase" ||
                 activeComponent.id === "itinerary-carousel" ||
                 activeComponent.id === "wooden-matrix-clock" ||
@@ -342,6 +348,7 @@ export function ShowcaseClient({ initialId = DEFAULT_COMPONENT }: ShowcaseClient
                 <motion.div
                   animate={{
                     scale:
+                      activeComponent.id === "thank-you-1000" ||
                       activeComponent.id === "toy-flip-phone" ||
                       activeComponent.id === "color-palette-showcase" ||
                       activeComponent.id === "itinerary-carousel" ||

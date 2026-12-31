@@ -8,6 +8,7 @@ import {
   liquidDrainButtonCode,
   fireworkCelebrateCode,
   timeInputCode,
+  thankYou1000Code,
 } from "./code-strings";
 
 export interface PropDefinition {
@@ -45,6 +46,36 @@ export interface ComponentItem {
 
 // Always prepend new components at the top so newest appear first and older ones stay at the bottom.
 export const COMPONENTS_REGISTRY: ComponentItem[] = [
+  {
+    id: "thank-you-1000",
+    name: "Thank you 1000",
+    category: "INTERACTIVE",
+    tag: "WEBGL MILESTONE",
+    title: "A WebGL liquid water and cobalt heart-drop milestone animation where rippling ink drains from Newsreader typography to fill a monumental 1000, then retracts back upward in connected viscous tendrils.",
+    description: "A WebGL liquid water and cobalt heart-drop milestone animation where rippling ink drains from Newsreader typography to fill a monumental 1000, then retracts back upward in connected viscous tendrils.",
+    dependencies: ["three", "motion", "lucide-react"],
+    defaultZoom: 1.0,
+    interactionType: "Watch cobalt heart drops fall from 'thank you' to fill '1000' bottom-to-top with live caustics and ripples, then swim up and retract back through interconnected glossy tendrils. Click or drag across the canvas to trigger water ripples and interactive ink drops.",
+    props: [
+      { prop: "greeting?", type: "string", description: "Left-aligned Newsreader italic heading rendered as rippling water (default: 'thank you')." },
+      { prop: "milestoneNumber?", type: "string", description: "Large Geist numeral that fills with cobalt water and hearts (default: '1000')." },
+      { prop: "theme?", type: "'light' | 'dark'", description: "Controlled light or dark scene theme." },
+      { prop: "initialTheme?", type: "'light' | 'dark'", description: "Initial uncontrolled theme (default: 'light')." },
+      { prop: "onThemeChange?", type: "(theme: 'light' | 'dark') => void", description: "Callback fired when toggling theme." },
+      { prop: "embedded?", type: "boolean", description: "Renders a static pre-filled card preview without auto-cycling (default: false)." },
+      { prop: "hideThemeToggle?", type: "boolean", description: "Hides the built-in top-right theme toggle button (default: false)." },
+      { prop: "pullOnly?", type: "boolean", description: "Skips heart drops and loops only the upward ink-pulling retract phase (default: false)." },
+      { prop: "pullVariant?", type: "1 | 2", description: "Selects the pulling tendril visual variation (default: 1)." },
+      { prop: "compact?", type: "boolean", description: "Uses a shorter fixed height for stacked previews (default: false)." },
+    ],
+    installCommand: "npx shadcn@latest add https://shrid.site/r/thank-you-1000.json",
+    howToUse: `import { ThankYou1000 } from "@/components/ui/thank-you-1000";
+
+export function Demo() {
+  return <ThankYou1000 greeting="thank you" milestoneNumber="1000" />;
+}`,
+    sourceCode: thankYou1000Code,
+  },
   {
     id: "toy-flip-phone",
     name: "Toy flip phone",
