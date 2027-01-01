@@ -7,7 +7,7 @@ import { HDRLoader } from "three/addons/loaders/HDRLoader.js"
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js"
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js"
 import { useReducedMotion } from "motion/react"
-import { ArrowRight, Moon, RotateCcw, Sun } from "lucide-react"
+import { ArrowRight, Check, Moon, RotateCcw, Sun } from "lucide-react"
 
 import { cn } from "@/src/lib/utils"
 import { Button } from "@/src/components/ui/button"
@@ -71,15 +71,18 @@ const LIGHT_VARS: React.CSSProperties = {
   "--ny-bg": "#8cc4f4",
   "--ny-title": "#03193c",
   "--ny-sub": "rgba(3, 25, 60, 0.78)",
-  "--ny-pill-bg": "rgba(255, 255, 255, 0.42)",
-  "--ny-pill-border": "rgba(255, 255, 255, 0.74)",
+  "--ny-pill-bg": "rgba(255, 255, 255, 0.56)",
+  "--ny-pill-border": "rgba(255, 255, 255, 0.88)",
   "--ny-pill-shadow":
-    "0 10px 28px rgba(3, 25, 60, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85)",
-  "--ny-pill-label": "#03193c",
+    "0 12px 32px rgba(3, 25, 60, 0.16), 0 2px 6px rgba(3, 25, 60, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.92)",
+  "--ny-pill-label": "rgba(3, 25, 60, 0.86)",
   "--ny-thumb-bg": "#ffffff",
   "--ny-thumb-fg": "#03193c",
-  "--ny-thumb-shadow": "0 4px 14px rgba(3, 25, 60, 0.18)",
-  "--ny-trail": "rgba(255, 255, 255, 0.56)",
+  "--ny-thumb-shadow": "0 5px 16px rgba(3, 25, 60, 0.22), 0 1px 2px rgba(3, 25, 60, 0.10)",
+  "--ny-trail": "rgba(255, 255, 255, 0.86)",
+  "--ny-trail-label": "#03193c",
+  "--ny-ring-track": "rgba(3, 25, 60, 0.12)",
+  "--ny-ring-fill": "#03193c",
   "--ny-toggle-bg": "rgba(255, 255, 255, 0.78)",
   "--ny-toggle-border": "rgba(3, 25, 60, 0.14)",
   "--ny-toggle-fg": "#182033",
@@ -89,15 +92,18 @@ const DARK_VARS: React.CSSProperties = {
   "--ny-bg": "#0b1830",
   "--ny-title": "#fff6e5",
   "--ny-sub": "rgba(255, 240, 214, 0.82)",
-  "--ny-pill-bg": "rgba(12, 24, 46, 0.52)",
-  "--ny-pill-border": "rgba(255, 242, 218, 0.28)",
+  "--ny-pill-bg": "rgba(12, 24, 46, 0.62)",
+  "--ny-pill-border": "rgba(255, 242, 218, 0.32)",
   "--ny-pill-shadow":
-    "0 12px 30px rgba(4, 10, 22, 0.42), inset 0 1px 0 rgba(255, 248, 232, 0.22)",
-  "--ny-pill-label": "rgba(255, 246, 228, 0.94)",
+    "0 12px 30px rgba(4, 10, 22, 0.44), inset 0 1px 0 rgba(255, 248, 232, 0.24)",
+  "--ny-pill-label": "rgba(255, 246, 228, 0.92)",
   "--ny-thumb-bg": "#f5ead4",
   "--ny-thumb-fg": "#0d1b34",
-  "--ny-thumb-shadow": "0 5px 16px rgba(4, 10, 22, 0.36)",
-  "--ny-trail": "rgba(255, 228, 178, 0.32)",
+  "--ny-thumb-shadow": "0 5px 16px rgba(4, 10, 22, 0.38)",
+  "--ny-trail": "rgba(245, 234, 212, 0.28)",
+  "--ny-trail-label": "#fff6e5",
+  "--ny-ring-track": "rgba(13, 27, 52, 0.18)",
+  "--ny-ring-fill": "#0d1b34",
   "--ny-toggle-bg": "rgba(12, 24, 46, 0.72)",
   "--ny-toggle-border": "rgba(255, 255, 255, 0.18)",
   "--ny-toggle-fg": "#F5F7FF",
@@ -131,7 +137,9 @@ const DRAG_COMPLETE_THRESHOLD = 0.86
 const FLICK_VELOCITY_PX = 520
 const AUTO_COMPLETE_THRESHOLD = 0.99
 
-const SPREAD_ROMAN = ["I", "II", "III"] as const
+const THUMB_RING_R = 19.5
+const THUMB_RING_CIRC = 2 * Math.PI * THUMB_RING_R
+const CHAPTER_LABELS = ["Winter Fuji", "Solar Eclipse", "First Sunrise"] as const
 
 const clamp = (v: number, lo: number, hi: number) => (v < lo ? lo : v > hi ? hi : v)
 const lerp = T.MathUtils.lerp
@@ -2405,7 +2413,7 @@ export function SlideInto2027({
 
   const [isDragging, setIsDragging] = useState(false)
   const [isOpen, setIsOpen] = useState(false)
-  const [activePage, setActivePage] = useState(0)
+  const [trailStage, setTrailStage] = useState(0)
   const [ariaProgress, setAriaProgress] = useState(0)
   const [ready, setReady] = useState(false)
   const [loadFailed, setLoadFailed] = useState(false)
@@ -2415,15 +2423,21 @@ export function SlideInto2027({
   const fwCanvasRef = useRef<HTMLCanvasElement | null>(null)
   const trackRef = useRef<HTMLDivElement | null>(null)
   const thumbRef = useRef<HTMLButtonElement | null>(null)
+  const detentRingRef = useRef<HTMLSpanElement | null>(null)
+  const ringProgRef = useRef<SVGCircleElement | null>(null)
   const trailRef = useRef<HTMLDivElement | null>(null)
+  const trailLabelRef = useRef<HTMLDivElement | null>(null)
   const labelWrapRef = useRef<HTMLDivElement | null>(null)
   const arrowRef = useRef<HTMLSpanElement | null>(null)
+  const checkRef = useRef<HTMLSpanElement | null>(null)
   const shimmerRef = useRef<HTMLDivElement | null>(null)
   const hintRingRef = useRef<HTMLDivElement | null>(null)
   const titleWrapRef = useRef<HTMLDivElement | null>(null)
   const greetingRef = useRef<HTMLParagraphElement | null>(null)
-  const pageDotsRef = useRef<HTMLDivElement | null>(null)
   const lastPageRef = useRef(0)
+  const lastTrailStageRef = useRef(0)
+  const prevProgressRef = useRef(0)
+  const stretchRef = useRef(0)
 
   const isDarkRef = useRef(isDark)
   const nightCurRef = useRef(isDark ? 1 : 0)
@@ -2446,6 +2460,7 @@ export function SlideInto2027({
     nudgeVel: 0,
     snapMode: "none" as "none" | "complete" | "reset",
     maxTravel: 220,
+    trackInnerW: 274,
     mouseX: 0,
     mouseY: 0,
     targetMouseX: 0,
@@ -2473,62 +2488,118 @@ export function SlideInto2027({
     const track = trackRef.current
     if (!track) return dragRef.current.maxTravel
     const w = track.getBoundingClientRect().width
-    const max = Math.max(80, w - 2 - THUMB_SIZE - TRACK_PAD * 2)
+    const innerW = Math.max(120, w - 2)
+    const max = Math.max(80, innerW - THUMB_SIZE - TRACK_PAD * 2)
+    dragRef.current.trackInnerW = innerW
     dragRef.current.maxTravel = max
     return max
   }, [])
 
-  const applyHudToProgress = useCallback((pRaw: number, nudgePx: number) => {
-    const p = clamp(pRaw, 0, 1)
-    const d = dragRef.current
-    const maxTravel = d.maxTravel
-    const tx = clamp(p * maxTravel + nudgePx, 0, maxTravel + 8)
-
-    if (thumbRef.current) {
-      thumbRef.current.style.transform = `translate3d(${tx.toFixed(2)}px, 0, 0) scale(${(
-        1 + (d.active ? 0.05 : 0)
-      ).toFixed(3)})`
-    }
-    if (trailRef.current) {
-      const fillW = Math.min(maxTravel + THUMB_SIZE + TRACK_PAD, THUMB_SIZE + tx + TRACK_PAD)
-      trailRef.current.style.width = `${fillW.toFixed(1)}px`
-      trailRef.current.style.opacity = `${clamp(p * 1.15 + (nudgePx > 1 ? 0.16 : 0), 0, 1).toFixed(3)}`
-    }
-    if (labelWrapRef.current) {
-      labelWrapRef.current.style.opacity = clamp(1 - p * 1.65, 0, 1).toFixed(3)
-      labelWrapRef.current.style.transform = `translate3d(${(p * 16).toFixed(2)}px, 0, 0)`
-    }
-    if (arrowRef.current) {
-      arrowRef.current.style.transform = `translate3d(${(clamp(nudgePx * 0.25, 0, 3) + p * 1.5).toFixed(2)}px, 0, 0)`
-    }
-    if (shimmerRef.current) {
-      shimmerRef.current.style.opacity = clamp(1 - p * 2.4, 0, 1).toFixed(3)
-    }
-
-    // Minimalist "2027" title blooms cleanly in the open sky on the final sunrise spread!
-    if (titleWrapRef.current) {
-      const rT = smooth(0.82, 1.0, p)
-      titleWrapRef.current.style.opacity = rT.toFixed(3)
-      titleWrapRef.current.style.transform = reducedRef.current
-        ? "none"
-        : `translate3d(0, ${((1 - rT) * 18).toFixed(2)}px, 0) scale(${(0.96 + rT * 0.04).toFixed(3)})`
-    }
-    if (greetingRef.current) {
-      const gT = smooth(0.88, 1.0, p)
-      greetingRef.current.style.opacity = gT.toFixed(3)
-      greetingRef.current.style.transform = reducedRef.current
-        ? "none"
-        : `translate3d(0, ${((1 - gT) * 10).toFixed(2)}px, 0)`
-    }
-    if (pageDotsRef.current) {
-      pageDotsRef.current.style.opacity = smooth(0.02, 0.14, p).toFixed(3)
-    }
-    const pageIdx = Math.round(p * N_SPREADS)
-    if (pageIdx !== lastPageRef.current) {
-      lastPageRef.current = pageIdx
-      setActivePage(pageIdx)
-    }
+  const triggerDetentPulse = useCallback(() => {
+    if (reducedRef.current) return
+    const ring = detentRingRef.current
+    if (!ring) return
+    ring.style.transition = "none"
+    ring.style.opacity = "0.7"
+    ring.style.transform = "scale(1)"
+    requestAnimationFrame(() => {
+      if (!detentRingRef.current) return
+      detentRingRef.current.style.transition =
+        "opacity 420ms cubic-bezier(0.23, 1, 0.32, 1), transform 420ms cubic-bezier(0.23, 1, 0.32, 1)"
+      detentRingRef.current.style.opacity = "0"
+      detentRingRef.current.style.transform = "scale(1.52)"
+    })
   }, [])
+
+  const applyHudToProgress = useCallback(
+    (pRaw: number, nudgePx: number) => {
+      const p = clamp(pRaw, 0, 1)
+      const d = dragRef.current
+      const maxTravel = d.maxTravel
+      const innerW = d.trackInnerW
+      const tx = clamp(p * maxTravel + nudgePx, 0, maxTravel + 8)
+      const thumbLeft = TRACK_PAD + tx
+      const thumbRight = thumbLeft + THUMB_SIZE
+
+      // Velocity-reactive tactile squash & stretch (skipped under reduced motion)
+      const dp = Math.abs(p - prevProgressRef.current)
+      prevProgressRef.current = p
+      const targetStretch = reducedRef.current ? 0 : clamp(dp * 2.8, 0, 0.085)
+      stretchRef.current += (targetStretch - stretchRef.current) * 0.24
+      const s = stretchRef.current
+      const baseScale = d.active ? 1.04 : 1.0
+      const sx = baseScale * (1 + s)
+      const sy = baseScale * (1 - s * 0.56)
+
+      if (thumbRef.current) {
+        thumbRef.current.style.transform = `translate3d(${tx.toFixed(2)}px, 0, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`
+      }
+      if (ringProgRef.current) {
+        ringProgRef.current.style.strokeDashoffset = (THUMB_RING_CIRC * (1 - p)).toFixed(2)
+      }
+      if (trailRef.current) {
+        const fillW = Math.min(innerW, thumbRight + 1)
+        trailRef.current.style.width = `${fillW.toFixed(1)}px`
+        trailRef.current.style.opacity = `${clamp(p * 1.6 + (nudgePx > 1 ? 0.22 : 0), 0, 1).toFixed(3)}`
+      }
+      // Wipe-reveal chapter label strictly behind the white thumb
+      if (trailLabelRef.current) {
+        const rightClip = Math.max(0, innerW - thumbLeft + 2)
+        trailLabelRef.current.style.clipPath = `inset(0 ${rightClip.toFixed(1)}px 0 0)`
+        trailLabelRef.current.style.opacity = smooth(0.03, 0.12, p).toFixed(3)
+      }
+      // Wipe-away initial prompt strictly ahead of the white thumb
+      if (labelWrapRef.current) {
+        const leftClip = Math.max(0, thumbRight - 2)
+        labelWrapRef.current.style.clipPath = `inset(0 0 0 ${leftClip.toFixed(1)}px)`
+        labelWrapRef.current.style.opacity = (1 - smooth(0.76, 0.94, p)).toFixed(3)
+      }
+      // Smooth arrow -> check morph at open completion
+      const checkT = smooth(0.91, 0.98, p)
+      if (arrowRef.current) {
+        arrowRef.current.style.opacity = (1 - checkT).toFixed(3)
+        arrowRef.current.style.transform = `translate3d(${(clamp(nudgePx * 0.25, 0, 3) + p * 1.2).toFixed(2)}px, 0, 0) scale(${(1 - checkT * 0.05).toFixed(3)})`
+      }
+      if (checkRef.current) {
+        checkRef.current.style.opacity = checkT.toFixed(3)
+        checkRef.current.style.transform = `scale(${(0.95 + checkT * 0.05).toFixed(3)})`
+      }
+      if (shimmerRef.current) {
+        shimmerRef.current.style.opacity = clamp(1 - p * 2.8, 0, 1).toFixed(3)
+      }
+
+      // Minimalist "2027" title blooms cleanly in the open sky on the final sunrise spread!
+      if (titleWrapRef.current) {
+        const rT = smooth(0.82, 1.0, p)
+        titleWrapRef.current.style.opacity = rT.toFixed(3)
+        titleWrapRef.current.style.transform = reducedRef.current
+          ? "none"
+          : `translate3d(0, ${((1 - rT) * 18).toFixed(2)}px, 0) scale(${(0.96 + rT * 0.04).toFixed(3)})`
+      }
+      if (greetingRef.current) {
+        const gT = smooth(0.88, 1.0, p)
+        greetingRef.current.style.opacity = gT.toFixed(3)
+        greetingRef.current.style.transform = reducedRef.current
+          ? "none"
+          : `translate3d(0, ${((1 - gT) * 10).toFixed(2)}px, 0)`
+      }
+      // Milestone detent pulse & trail reel transitions (only triggers React state on threshold cross!)
+      const pageIdx = Math.round(p * N_SPREADS)
+      if (pageIdx !== lastPageRef.current) {
+        if (pageIdx > 0 && lastPageRef.current !== pageIdx) {
+          triggerDetentPulse()
+        }
+        lastPageRef.current = pageIdx
+      }
+
+      const nextStage = p >= 0.95 ? 3 : p >= 5 / 6 ? 2 : p >= 0.5 ? 1 : 0
+      if (nextStage !== lastTrailStageRef.current) {
+        lastTrailStageRef.current = nextStage
+        setTrailStage(nextStage)
+      }
+    },
+    [triggerDetentPulse],
+  )
 
   const triggerNudgeHint = useCallback(() => {
     dragRef.current.nudgeVel = 220
@@ -3156,12 +3227,23 @@ export function SlideInto2027({
           54% { transform: translateX(260%) skewX(-18deg); opacity: 0; }
           100% { transform: translateX(260%) skewX(-18deg); opacity: 0; }
         }
+        @keyframes s27-arrow-nudge {
+          0%, 72%, 100% { transform: translate3d(0, 0, 0); }
+          82% { transform: translate3d(2.5px, 0, 0); }
+          90% { transform: translate3d(-0.5px, 0, 0); }
+        }
         .s27-shimmer-bar {
           animation: s27-book-shimmer 4.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
         }
+        .s27-arrow-idle {
+          animation: s27-arrow-nudge 3.2s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+        }
         @media (prefers-reduced-motion: reduce) {
-          .s27-shimmer-bar {
+          .s27-shimmer-bar,
+          .s27-arrow-idle {
             animation: none;
+          }
+          .s27-shimmer-bar {
             opacity: 0;
           }
         }
@@ -3262,27 +3344,7 @@ export function SlideInto2027({
       </div>
 
       {/* ONLY Control: Persistent Drag-Only Slide Pill turning through all 3 spreads 1:1 */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-[max(24px,env(safe-area-inset-bottom))] sm:bottom-[30px] z-20 flex flex-col items-center justify-center gap-2 px-5">
-        <div
-          ref={pageDotsRef}
-          style={{
-            opacity: 0,
-            color: isDark ? "rgba(255,244,222,0.82)" : "rgba(3,25,60,0.72)",
-          }}
-          className="flex items-center gap-2 text-[10px] font-medium leading-[14px] tracking-[0.22em] uppercase"
-          aria-hidden="true"
-        >
-          {SPREAD_ROMAN.map((num, idx) => (
-            <span
-              key={num}
-              style={{ opacity: activePage === idx + 1 ? 1 : 0.36 }}
-              className="transition-opacity duration-200"
-            >
-              {num}
-            </span>
-          ))}
-        </div>
-
+      <div className="pointer-events-none absolute inset-x-0 bottom-[max(24px,env(safe-area-inset-bottom))] sm:bottom-[30px] z-20 flex flex-col items-center justify-center px-5">
         <div className="flex items-center justify-center gap-2.5">
         <div className="pointer-events-auto relative">
           <div
@@ -3301,8 +3363,9 @@ export function SlideInto2027({
               boxShadow: "var(--ny-pill-shadow)",
               cursor: isDragging ? "grabbing" : "default",
             }}
-            className="relative flex h-[54px] w-[256px] sm:w-[276px] max-w-[calc(100vw-88px)] items-center overflow-hidden rounded-full border backdrop-blur-[14px]"
+            className="relative flex h-[54px] w-[276px] sm:w-[316px] max-w-[calc(100vw-88px)] items-center overflow-hidden rounded-full border backdrop-blur-[16px]"
           >
+            {/* Luminous filled trail following thumb */}
             <div
               ref={trailRef}
               aria-hidden="true"
@@ -3311,34 +3374,68 @@ export function SlideInto2027({
                 opacity: 0,
                 backgroundColor: "var(--ny-trail)",
               }}
-              className="pointer-events-none absolute top-[1px] bottom-[1px] left-[1px] rounded-full"
+              className="pointer-events-none absolute top-[1px] bottom-[1px] left-[1px] z-[2] rounded-full"
             />
 
+            {/* Specular idle sheen sweep */}
             <div
               ref={shimmerRef}
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 overflow-hidden rounded-full"
+              className="pointer-events-none absolute inset-0 z-[3] overflow-hidden rounded-full"
             >
               <div
-                className="s27-shimmer-bar absolute top-0 bottom-0 left-0 w-[64px]"
+                className="s27-shimmer-bar absolute top-0 bottom-0 left-0 w-[68px]"
                 style={{
                   background: isDark
                     ? "linear-gradient(90deg, transparent 0%, rgba(255,240,206,0.22) 50%, transparent 100%)"
-                    : "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.72) 50%, transparent 100%)",
+                    : "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.85) 50%, transparent 100%)",
                 }}
               />
             </div>
 
+            {/* Revealed chapter label inside filled trail (clipped strictly behind white thumb) */}
+            <div
+              ref={trailLabelRef}
+              aria-hidden="true"
+              style={{
+                color: "var(--ny-trail-label)",
+                clipPath: "inset(0 100% 0 0)",
+                opacity: 0,
+              }}
+              className="pointer-events-none absolute inset-0 z-[4] flex items-center pl-[18px] pr-[58px]"
+            >
+              <div className="relative h-[22px] w-full overflow-hidden text-[12.5px] sm:text-[13.5px] font-medium leading-[22px] tracking-[-0.015em]">
+                {([CHAPTER_LABELS[0], CHAPTER_LABELS[1], CHAPTER_LABELS[2], `Happy ${year}!`] as const).map(
+                  (txt, idx) => {
+                    const offsetY = idx === trailStage ? 0 : idx < trailStage ? -18 : 18
+                    return (
+                      <span
+                        key={txt}
+                        style={{
+                          opacity: idx === trailStage ? 1 : 0,
+                          transform: `translate3d(0, ${offsetY}px, 0)`,
+                        }}
+                        className="absolute inset-y-0 left-0 flex items-center whitespace-nowrap transition-[transform,opacity] duration-[250ms] ease-[cubic-bezier(0.23,1,0.32,1)]"
+                      >
+                        {txt}
+                      </span>
+                    )
+                  },
+                )}
+              </div>
+            </div>
+
+            {/* Idle prompt label (wiped away cleanly ahead of white thumb) */}
             <div
               ref={labelWrapRef}
               style={{
                 color: "var(--ny-pill-label)",
-                paddingLeft: `${THUMB_SIZE + TRACK_PAD + 8}px`,
+                paddingLeft: `${THUMB_SIZE + TRACK_PAD + 10}px`,
                 paddingRight: "20px",
               }}
-              className="pointer-events-none absolute inset-0 flex items-center justify-center"
+              className="pointer-events-none absolute inset-0 z-[4] flex items-center justify-center"
             >
-              <span className="text-[14px] font-medium leading-[22px] tracking-[-0.01em] whitespace-nowrap">
+              <span className="text-[13.5px] sm:text-[14px] font-medium leading-[22px] tracking-[-0.01em] whitespace-nowrap">
                 {label}
               </span>
             </div>
@@ -3372,10 +3469,58 @@ export function SlideInto2027({
                 cursor: isDragging ? "grabbing" : "grab",
                 touchAction: "none",
               }}
-              className="s27-thumb-btn relative z-10 flex shrink-0 items-center justify-center rounded-full transition-[transform] duration-150 focus-visible:ring-2 focus-visible:ring-white/60"
+              className="s27-thumb-btn relative z-10 flex shrink-0 items-center justify-center rounded-full focus-visible:ring-2 focus-visible:ring-white/60 will-change-transform"
             >
-              <span ref={arrowRef} className="pointer-events-none flex items-center justify-center">
-                <ArrowRight className="size-[18px]" strokeWidth={2} />
+              {/* Detent pulse ring fired when snapping across spread milestones */}
+              <span
+                ref={detentRingRef}
+                aria-hidden="true"
+                style={{ borderColor: "var(--ny-thumb-bg)", opacity: 0 }}
+                className="pointer-events-none absolute inset-0 rounded-full border-2"
+              />
+              {/* Precision SVG circular progress ring synced 1:1 with drag */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 44 44"
+                className="pointer-events-none absolute inset-0 size-full -rotate-90"
+              >
+                <circle
+                  cx="22"
+                  cy="22"
+                  r={THUMB_RING_R}
+                  fill="none"
+                  stroke="var(--ny-ring-track)"
+                  strokeWidth="1.75"
+                />
+                <circle
+                  ref={ringProgRef}
+                  cx="22"
+                  cy="22"
+                  r={THUMB_RING_R}
+                  fill="none"
+                  stroke="var(--ny-ring-fill)"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeDasharray={THUMB_RING_CIRC.toFixed(2)}
+                  strokeDashoffset={THUMB_RING_CIRC.toFixed(2)}
+                />
+              </svg>
+              {/* Arrow glides gently at idle, morphs smoothly to Check at 100% */}
+              <span
+                ref={arrowRef}
+                className={cn(
+                  "pointer-events-none absolute inset-0 flex items-center justify-center",
+                  !isDragging && !isOpen && "s27-arrow-idle",
+                )}
+              >
+                <ArrowRight className="size-[17px]" strokeWidth={2} />
+              </span>
+              <span
+                ref={checkRef}
+                style={{ opacity: 0, transform: "scale(0.95)" }}
+                className="pointer-events-none absolute inset-0 flex items-center justify-center"
+              >
+                <Check className="size-[17px]" strokeWidth={2.25} />
               </span>
             </Button>
           </div>
