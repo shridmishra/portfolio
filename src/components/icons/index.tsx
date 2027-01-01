@@ -11,6 +11,17 @@ export interface DuotoneIconProps extends React.SVGProps<SVGSVGElement> {
   className?: string;
 }
 
+export const BookOpenIcon = React.forwardRef<SVGSVGElement, DuotoneIconProps>(
+  function BookOpenIcon({ size = 20, className, ...props }, ref) {
+    return (
+      <svg ref={ref} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={cn("shrink-0", className)} {...props}>
+        <g fill="currentColor" stroke="none" opacity="0.25"><path d="M8 3.5H6.6c-2.168 0-3.252 0-3.926.674C2 4.847 2 5.93 2 8.1v5.3c0 2.168 0 3.253.674 3.926C3.347 18 4.43 18 6.6 18h2.35A3.11 3.11 0 0 1 12 20.5v-15c-.944-1.259-2-2-4-2m8 0h1.4c2.168 0 3.252 0 3.926.674C22 4.847 22 5.93 22 8.1v5.3c0 2.168 0 3.253-.674 3.926C20.653 18 19.568 18 17.4 18h-2.35A3.11 3.11 0 0 0 12 20.5v-15c.944-1.259 2-2 4-2"/></g><path d="M8 3.5H6.6c-2.168 0-3.252 0-3.926.674C2 4.847 2 5.93 2 8.1v5.3c0 2.168 0 3.253.674 3.926C3.347 18 4.43 18 6.6 18h2.35A3.11 3.11 0 0 1 12 20.5v-15c-.944-1.259-2-2-4-2m8 0h1.4c2.168 0 3.252 0 3.926.674C22 4.847 22 5.93 22 8.1v5.3c0 2.168 0 3.253-.674 3.926C20.653 18 19.568 18 17.4 18h-2.35A3.11 3.11 0 0 0 12 20.5v-15c.944-1.259 2-2 4-2"/>
+      </svg>
+    );
+  }
+);
+BookOpenIcon.displayName = "BookOpenIcon";
+
 export const CodeWindowIcon = React.forwardRef<SVGSVGElement, DuotoneIconProps>(
   function CodeWindowIcon({ size = 20, className, ...props }, ref) {
     return (
@@ -144,6 +155,7 @@ export const WaterDropIcon = React.forwardRef<SVGSVGElement, DuotoneIconProps>(
 WaterDropIcon.displayName = "WaterDropIcon";
 
 export const DuotoneIcons = {
+  "book-open": BookOpenIcon,
   "code-window": CodeWindowIcon,
   "contrast-circle": ContrastCircleIcon,
   "firecracker-box": FirecrackerBoxIcon,

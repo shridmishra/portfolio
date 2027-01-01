@@ -11,6 +11,7 @@ import { LiquidDrainButton } from "@/src/components/ui/liquid-drain-button";
 import { FireworkCelebrate } from "@/src/components/ui/firework-celebrate";
 import { TimeInput } from "@/src/components/ui/time-input";
 import { ThankYou1000 } from "@/src/components/ui/thank-you-1000";
+import { SlideInto2027 } from "@/src/components/ui/slide-into-2027";
 import { cn } from "@/src/lib/utils";
 
 interface OgLayoutConfig {
@@ -21,6 +22,11 @@ interface OgLayoutConfig {
 }
 
 const OG_LAYOUTS: Record<string, OgLayoutConfig> = {
+  "slide-into-2027": {
+    lines: ["Slide into", "2027"],
+    titleSizeClass: "text-[60px]",
+    rightZoneClassName: "w-[740px] pr-6",
+  },
   "thank-you-1000": {
     lines: ["Thank you", "1000"],
     titleSizeClass: "text-[60px]",
@@ -112,6 +118,17 @@ export function OgCardClient({ id, name }: { id: string; name: string }) {
 
   const renderPreview = () => {
     switch (id) {
+      case "slide-into-2027":
+        return (
+          <div className="w-[700px] h-[490px] rounded-[24px] overflow-hidden ring-1 ring-black/6 shadow-sm">
+            <SlideInto2027
+              embedded={true}
+              hideThemeToggle={true}
+              theme="light"
+              className="w-full h-full min-h-0"
+            />
+          </div>
+        );
       case "thank-you-1000":
         return (
           <div className="w-[700px] h-[490px] rounded-[24px] overflow-hidden ring-1 ring-black/6 shadow-sm">

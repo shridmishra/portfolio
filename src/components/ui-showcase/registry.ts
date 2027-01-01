@@ -9,6 +9,7 @@ import {
   fireworkCelebrateCode,
   timeInputCode,
   thankYou1000Code,
+  slideInto2027Code,
 } from "./code-strings";
 
 export interface PropDefinition {
@@ -46,6 +47,37 @@ export interface ComponentItem {
 
 // Always prepend new components at the top so newest appear first and older ones stay at the bottom.
 export const COMPONENTS_REGISTRY: ComponentItem[] = [
+  {
+    id: "slide-into-2027",
+    name: "Slide into 2027",
+    category: "INTERACTIVE",
+    tag: "3D POP-UP BOOK",
+    title: "A Three.js cloth-bound 2027 New Year pop-up book with three distinct seasonal die-cut spreads, swaying meadow grass and wildflowers, realistic once-only pyrotechnic fireworks, and a drag-only slide pill.",
+    description: "A Three.js cloth-bound 2027 New Year pop-up book with three distinct seasonal die-cut spreads, swaying meadow grass and wildflowers, realistic once-only pyrotechnic fireworks, and a drag-only slide pill.",
+    dependencies: ["three", "motion", "lucide-react"],
+    defaultZoom: 1.0,
+    interactionType: "Drag the 'Slide into 2027' pill to physically open the indigo gold-foil cover and turn through three seasonal pop-up spreads (Winter Fuji & Fire Goat, Summer Waterfall & Solar Eclipse, Sunrise Meadow & Cranes) with once-only fireworks on first open.",
+    props: [
+      { prop: "theme?", type: "'light' | 'dark'", description: "Controlled theme mode (showcase displays light mode)." },
+      { prop: "initialTheme?", type: "'light' | 'dark'", description: "Initial uncontrolled theme mode (default: 'light')." },
+      { prop: "onThemeChange?", type: "(theme: 'light' | 'dark') => void", description: "Callback fired when toggling theme." },
+      { prop: "embedded?", type: "boolean", description: "Omit full-viewport height and floating theme toggle (default: false)." },
+      { prop: "hideThemeToggle?", type: "boolean", description: "Hide the corner theme toggle button even when standalone (default: false)." },
+      { prop: "label?", type: "string", description: "Slide pill prompt text (default: 'Slide into 2027')." },
+      { prop: "year?", type: "number | string", description: "Revealed New Year numeral floating in the open sky (default: 2027)." },
+      { prop: "greeting?", type: "string", description: "Subtitle beneath the revealed year." },
+      { prop: "onComplete?", type: "() => void", description: "Callback fired once the book finishes opening." },
+      { prop: "onReplay?", type: "() => void", description: "Callback fired when closing or resetting the book." },
+      { prop: "className?", type: "string", description: "Additional classes on the root container." },
+    ],
+    installCommand: "npx shadcn@latest add https://shrid.site/r/slide-into-2027.json",
+    howToUse: `import { SlideInto2027 } from "@/components/ui/slide-into-2027";
+
+export function Demo() {
+  return <SlideInto2027 theme="light" hideThemeToggle />;
+}`,
+    sourceCode: slideInto2027Code,
+  },
   {
     id: "thank-you-1000",
     name: "Thank you 1000",
